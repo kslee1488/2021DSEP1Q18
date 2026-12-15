@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 18: 3D Trigonometry &amp; Pyramid Folding Interactive Solution</title>
+
+    <!-- Tailwind CSS for responsive, modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for crisp LaTeX mathematical rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Three.js r128 for interactive 3D geometry & animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* 3D canvas container styling */
+        #canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eff6ff 60%, #e2e8f0 100%);
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+            cursor: grab;
+        }
+        #canvas-wrapper:active {
+            cursor: grabbing;
+        }
+        #three-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Floating 3D vertex/measure labels projected onto 2D */
+        .label-3d {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        .vertex-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            font-style: italic;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+            border: 2px solid #ffffff;
+        }
+        .measure-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Custom sleek range slider */
+        input[type="range"].fold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%);
+            outline: none;
+        }
+        input[type="range"].fold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #4f46e5;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].fold-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        /* KaTeX display math overflow protection on narrow mobile screens */
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.35rem 0;
+            margin: 0.5rem 0 !important;
+        }
+
+        /* Subtle custom scrollbar for solution panel */
+        .solution-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .solution-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .solution-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .solution-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+                    18
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+                        3D Trigonometry: Folded Trapezium Pyramid
+                    </h1>
+                    <p class="text-xs text-slate-500">
+                        Interactive 3D Animation &amp; Complete Step-by-Step LaTeX Solution
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Answer Summary Pills -->
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    (a) $CD \approx 36.7\text{ cm}$
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
+                    (b)(i) $\angle CAD \approx 35.5^\circ$
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
+                    (b)(ii) Yes ($\approx 30.4^\circ &gt; 30^\circ$)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Responsive Split Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- LEFT / TOP COLUMN: Interactive 3D Stage & Controls -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+
+            <!-- Stage Selector Tabs -->
+            <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
+                <button id="tab-stage-0" onclick="selectStage(0)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
+                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (a)</span>
+                    <span>Flat Trapezium</span>
+                </button>
+                <button id="tab-stage-1" onclick="selectStage(1)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
+                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (b)</span>
+                    <span>Fold to Pyramid</span>
+                </button>
+                <button id="tab-stage-2" onclick="selectStage(2)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
+                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (b)(i)</span>
+                    <span>Find $\angle CAD$</span>
+                </button>
+                <button id="tab-stage-3" onclick="selectStage(3)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
+                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (b)(ii)</span>
+                    <span>Dihedral Angle</span>
+                </button>
+            </div>
+
+            <!-- 3D Interactive Viewport Card -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+                <!-- Viewport Top Info Strip -->
+                <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-xs text-slate-600 font-medium">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="stage-banner">Drag to rotate &bull; Scroll/pinch to zoom</span>
+                    </div>
+                    <!-- Camera Preset Buttons -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button onclick="setCameraPreset('figure2')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
+                            Figure 2 View
+                        </button>
+                        <button onclick="setCameraPreset('top')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
+                            Top View
+                        </button>
+                        <button onclick="setCameraPreset('edgeCD')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 transition" title="Look directly along line CD to see the dihedral angle true-to-scale">
+                            Edge-On $CD$
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3D Canvas Container -->
+                <div id="canvas-wrapper" class="h-[400px] sm:h-[460px] lg:h-[500px]">
+                    <canvas id="three-canvas"></canvas>
+
+                    <!-- Dynamic 2D Overlay Container for Projected 3D Labels -->
+                    <div id="labels-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+                    <!-- Floating Legend Box (Bottom Left of Canvas) -->
+                    <div id="canvas-legend" class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl px-3 py-2 text-[11px] text-slate-700 shadow-sm pointer-events-none max-w-[260px]">
+                        <div class="font-bold text-slate-900 mb-1" id="legend-title">Stage Legend</div>
+                        <div id="legend-items" class="space-y-1"></div>
+                    </div>
+
+                    <!-- Live Fold Angle Indicator (Top Right of Canvas) -->
+                    <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm pointer-events-none">
+                        Fold Angle: <span id="fold-angle-readout" class="text-indigo-600 font-bold">0°</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Animation Controls Bar -->
+                <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+                    <!-- Fold Slider + Play/Pause -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <button id="btn-play-fold" onclick="toggleFoldAnimation()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2 shrink-0">
+                            <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                            </svg>
+                            <span id="btn-play-label">Animate Fold</span>
+                        </button>
+
+                        <div class="flex-1 flex flex-col gap-1">
+                            <div class="flex justify-between text-[11px] font-semibold text-slate-500">
+                                <span>$0^\circ$ (Flat Sheet $ABCD$)</span>
+                                <span>$90^\circ$ (Vertical $AE \perp BCDE$)</span>
+                            </div>
+                            <input id="fold-slider" type="range" min="0" max="90" step="0.5" value="0" class="fold-slider w-full" aria-label="Fold angle slider">
+                        </div>
+                    </div>
+
+                    <!-- Visual Layer Toggles -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/80 text-xs">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
+                                <input id="toggle-faces" type="checkbox" checked onchange="updateVisualToggles()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Pyramid Faces</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
+                                <input id="toggle-measures" type="checkbox" checked onchange="updateVisualToggles()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>Length &amp; Angle Labels</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
+                                <input id="toggle-ref30" type="checkbox" checked onchange="updateVisualToggles()" class="rounded text-rose-600 focus:ring-rose-500">
+                                <span>$30^\circ$ Reference Ray</span>
+                            </label>
+                        </div>
+
+                        <button onclick="resetView()" class="text-slate-500 hover:text-indigo-600 font-medium underline underline-offset-2 transition">
+                            Reset Camera
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem Statement Reference Card (Collapsible on mobile, always handy) -->
+            <details class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden group">
+                <summary class="px-4 py-3 cursor-pointer flex items-center justify-between font-semibold text-sm text-slate-800 hover:bg-slate-50 transition select-none">
+                    <span>Original Problem Statement (Question 18)</span>
+                    <span class="text-xs text-indigo-600 group-open:hidden">Show</span>
+                    <span class="text-xs text-indigo-600 hidden group-open:inline">Hide</span>
+                </summary>
+                <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-700 space-y-2 border-t border-slate-100 leading-relaxed">
+                    <p>
+                        <strong>18. (a)</strong> A thin metal sheet $ABCD$ is in the shape of a trapezium, where $AD \parallel BC$. It is given that $AB = 45\text{ cm}$, $\angle ADC = 70^\circ$ and $\angle BAD = 50^\circ$. Find $CD$. <span class="text-slate-400">(2 marks)</span>
+                    </p>
+                    <p>
+                        <strong>(b)</strong> The metal sheet $ABCD$ described in (a) is now given. Let $E$ be a point lying on $AD$ such that $BE$ is perpendicular to $AD$. The metal sheet is folded along $BE$ such that $AE$ is perpendicular to the plane $BCDE$. Three thin triangular metal sheets are placed to this folded metal sheet to form a pyramid (see Figure 2). It is found that $BC = 40\text{ cm}$.
+                    </p>
+                    <ul class="list-none pl-4 space-y-1">
+                        <li><strong>(i)</strong> Find $\angle CAD$.</li>
+                        <li><strong>(ii)</strong> Does the angle between the plane $ACD$ and the plane $BCDE$ exceed $30^\circ$? Explain your answer. <span class="text-slate-400">(5 marks)</span></li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <!-- RIGHT / BOTTOM COLUMN: Step-by-Step LaTeX Solution Panel -->
+        <section class="lg:col-span-5 flex flex-col">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 flex flex-col overflow-hidden lg:max-h-[760px]">
+                <!-- Solution Panel Header -->
+                <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <h2 class="font-bold text-sm sm:text-base text-slate-900">Step-by-Step Solution</h2>
+                    <div class="inline-flex rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold">
+                        <button id="mode-focused" onclick="setSolutionMode('focused')" class="px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm transition">
+                            Active Step
+                        </button>
+                        <button id="mode-all" onclick="setSolutionMode('all')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">
+                            Full Solution
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollable LaTeX Steps Body -->
+                <div id="solution-body" class="p-4 sm:p-5 space-y-5 overflow-y-auto solution-scroll text-sm leading-relaxed text-slate-700">
+
+                    <!-- STEP 0: PART (a) -->
+                    <article id="sol-stage-0" class="sol-card rounded-2xl border-2 border-amber-200 bg-amber-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
+                                Part (a) &bull; 2 Marks
+                            </span>
+                            <button onclick="selectStage(0)" class="text-xs font-semibold text-amber-700 hover:underline">
+                                Show in 3D &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Find the length of $CD$</h3>
+
+                        <p class="mb-2">
+                            Drop perpendiculars $BE \perp AD$ and $CF \perp AD$ onto $AD$, where $E$ and $F$ lie on $AD$. Since $AD \parallel BC$, the height between the two parallel sides is constant:
+                        </p>
+                        $$BE = CF$$
+
+                        <p class="mt-3 mb-1">
+                            In right-angled $\triangle ABE$ (with $\angle AEB = 90^\circ$):
+                        </p>
+                        $$BE = AB \sin \angle BAD = 45 \sin 50^\circ \approx 34.4720\text{ cm}$$
+
+                        <p class="mt-3 mb-1">
+                            In right-angled $\triangle CDF$ (with $\angle CFD = 90^\circ$):
+                        </p>
+                        $$\sin \angle ADC = \frac{CF}{CD} = \frac{BE}{CD}$$
+                        $$CD = \frac{45 \sin 50^\circ}{\sin 70^\circ} \approx 36.6843\text{ cm}$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-amber-200 text-slate-900 font-semibold flex items-center justify-between">
+                            <span>Final Answer (a):</span>
+                            <span class="text-amber-800">$CD \approx 36.7\text{ cm}$ <span class="text-xs font-normal text-slate-500">(corr. to 3 sig. fig.)</span></span>
+                        </div>
+                    </article>
+
+                    <!-- STEP 1: FOLDING GEOMETRY SETUP -->
+                    <article id="sol-stage-1" class="sol-card rounded-2xl border-2 border-blue-200 bg-blue-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full">
+                                Part (b) Setup &bull; 2D $\to$ 3D
+                            </span>
+                            <button onclick="selectStage(1)" class="text-xs font-semibold text-blue-700 hover:underline">
+                                Animate Fold &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Key Lengths After Folding Along $BE$</h3>
+
+                        <p class="mb-2">
+                            Before folding, $BE \perp AD$, $CF \perp AD$, and $BC \parallel EF$, so $EBCF$ is a rectangle with $EF = BC = 40\text{ cm}$ and $\angle EBC = \angle BED = 90^\circ$.
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>1. Vertical height $AE$</strong> (from right-angled $\triangle ABE$):</p>
+                        $$AE = AB \cos 50^\circ = 45 \cos 50^\circ \approx 28.9254\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>2. Base edge $ED$</strong> (using right-angled $\triangle CDF$):</p>
+                        $$FD = \frac{CF}{\tan 70^\circ} = \frac{45 \sin 50^\circ}{\tan 70^\circ} \approx 12.5468\text{ cm}$$
+                        $$ED = EF + FD = 40 + 12.5468 \approx 52.5468\text{ cm}$$
+
+                        <p class="mt-2 text-xs text-blue-900 bg-blue-100/70 rounded-xl p-2.5">
+                            <strong>Crucial 3D Fact:</strong> After folding by $90^\circ$, $AE \perp \text{plane } BCDE$. Hence $AE$ is perpendicular to <em>every</em> line in the base passing through $E$ (i.e., $AE \perp EB$, $AE \perp EC$, $AE \perp ED$, and $AE \perp EG$).
+                        </p>
+                    </article>
+
+                    <!-- STEP 2: PART (b)(i) -->
+                    <article id="sol-stage-2" class="sol-card rounded-2xl border-2 border-indigo-200 bg-indigo-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-1 rounded-full">
+                                Part (b)(i)
+                            </span>
+                            <button onclick="selectStage(2)" class="text-xs font-semibold text-indigo-700 hover:underline">
+                                Highlight $\triangle ACD$ &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Find $\angle CAD$</h3>
+
+                        <p class="mb-2">
+                            To find $\angle CAD$, we compute the three sides of $\triangle ACD$ and apply the Cosine Formula. We already have $CD \approx 36.6843\text{ cm}$.
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>Step 1: Find $AD$</strong> in right-angled $\triangle AED$ ($\angle AED = 90^\circ$):</p>
+                        $$AD = \sqrt{AE^2 + ED^2} = \sqrt{(28.9254)^2 + (52.5468)^2}$$
+                        $$AD \approx \sqrt{3597.8455} \approx 59.9820\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>Step 2: Find $AC$</strong> using $\triangle AEC$ ($\angle AEC = 90^\circ$) and $\triangle EBC$ ($\angle EBC = 90^\circ$):</p>
+                        $$AC^2 = AE^2 + EC^2 = \underbrace{(AE^2 + BE^2)}_{=\,AB^2} + BC^2$$
+                        $$AC = \sqrt{AB^2 + BC^2} = \sqrt{45^2 + 40^2} = \sqrt{3625} \approx 60.2080\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>Step 3: Cosine Formula in $\triangle ACD$:</strong></p>
+                        $$\cos \angle CAD = \frac{AC^2 + AD^2 - CD^2}{2 \cdot AC \cdot AD}$$
+                        $$\cos \angle CAD \approx \frac{3625 + 3597.8455 - 1345.7405}{2(60.2080)(59.9820)} \approx 0.813689$$
+                        $$\angle CAD \approx 35.542^\circ$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-indigo-200 text-slate-900 font-semibold flex items-center justify-between">
+                            <span>Final Answer (b)(i):</span>
+                            <span class="text-indigo-700">$\angle CAD \approx 35.5^\circ$ <span class="text-xs font-normal text-slate-500">(corr. to 3 sig. fig.)</span></span>
+                        </div>
+                    </article>
+
+                    <!-- STEP 3: PART (b)(ii) -->
+                    <article id="sol-stage-3" class="sol-card rounded-2xl border-2 border-rose-200 bg-rose-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-1 rounded-full">
+                                Part (b)(ii)
+                            </span>
+                            <button onclick="selectStage(3); setCameraPreset('edgeCD')" class="text-xs font-semibold text-rose-700 hover:underline">
+                                Edge-On View &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Angle Between Plane $ACD$ and Plane $BCDE$</h3>
+
+                        <p class="mb-2">
+                            <strong>Step 1: Identify the angle.</strong><br>
+                            The line of intersection of planes $ACD$ and $BCDE$ is $CD$. Let $G$ be the foot of the perpendicular from $E$ to $CD$ (so $EG \perp CD$).
+                        </p>
+                        <p class="mb-2">
+                            Since $AE \perp \text{plane } BCDE$, we have $AE \perp CD$. Together with $EG \perp CD$, it follows that $CD \perp \text{plane } AEG$, and therefore $AG \perp CD$.
+                        </p>
+                        <p class="mb-2">
+                            Hence, the required angle between plane $ACD$ and plane $BCDE$ is $\angle AGE$.
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>Step 2: Find $EG$</strong> in right-angled $\triangle EGD$ ($\angle EGD = 90^\circ$):</p>
+                        $$EG = ED \sin \angle EDG = ED \sin 70^\circ$$
+                        $$EG \approx 52.5468 \sin 70^\circ \approx 49.3778\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>Step 3: Find $\angle AGE$</strong> in right-angled $\triangle AEG$ ($\angle AEG = 90^\circ$):</p>
+                        $$\tan \angle AGE = \frac{AE}{EG} \approx \frac{28.9254}{49.3778} \approx 0.58580$$
+                        $$\angle AGE \approx 30.362^\circ \approx 30.4^\circ$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-rose-200 text-slate-900">
+                            <div class="font-semibold flex items-center justify-between gap-2">
+                                <span>Conclusion (b)(ii):</span>
+                                <span class="text-rose-700">$\angle AGE \approx 30.4^\circ &gt; 30^\circ$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Since $30.36^\circ &gt; 30^\circ$, <strong>yes</strong>, the angle between the plane $ACD$ and the plane $BCDE$ exceeds $30^\circ$.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Bottom Next/Prev Navigation inside Solution Panel -->
+                <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                    <button id="btn-prev-step" onclick="stepStage(-1)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        &larr; Previous Step
+                    </button>
+                    <span id="step-counter" class="text-xs font-semibold text-slate-500">Step 1 of 4</span>
+                    <button id="btn-next-step" onclick="stepStage(1)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        Next Step &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* =========================================================================
+           1. EXACT MATHEMATICAL MODEL OF QUESTION 18
+           ========================================================================= */
+        const DEG = Math.PI / 180;
+        const RAD = 180 / Math.PI;
+
+        const MATH_MODEL = (() => {
+            const AB = 45;
+            const BC = 40;
+            const angBAD = 50 * DEG;
+            const angADC = 70 * DEG;
+
+            const BE = AB * Math.sin(angBAD);            // 34.47199994 cm
+            const AE = AB * Math.cos(angBAD);            // 28.92544244 cm
+            const CF = BE;                               // 34.47199994 cm
+            const CD = CF / Math.sin(angADC);            // 36.68433612 cm
+            const FD = CF / Math.tan(angADC);            // 12.54678188 cm
+            const ED = BC + FD;                          // 52.54678188 cm
+
+            const AD_3D = Math.sqrt(AE * AE + ED * ED);  // 59.9820432 cm
+            const AC_3D = Math.sqrt(AB * AB + BC * BC);  // 60.2079729 cm
+
+            const cosCAD = (AC_3D * AC_3D + AD_3D * AD_3D - CD * CD) / (2 * AC_3D * AD_3D);
+            const angCAD = Math.acos(cosCAD) * RAD;      // 35.5421 deg
+
+            const EG = ED * Math.sin(angADC);            // 49.37782318 cm
+            const DG = ED * Math.cos(angADC);            // 17.9720596 cm
+            const AG = Math.sqrt(AE * AE + EG * EG);     // 57.2263106 cm
+            const angAGE = Math.atan(AE / EG) * RAD;     // 30.3617 deg
+
+            // Foot G on segment CD in Three.js coordinates:
+            // E = (0, 0, 0), D = (ED, 0, 0), B = (0, 0, BE), C = (BC, 0, BE)
+            const Gx = ED * Math.sin(angADC) * Math.sin(angADC);
+            const Gz = ED * Math.sin(angADC) * Math.cos(angADC);
+
+            return {
+                AB, BC, BE, AE, CF, CD, FD, ED,
+                AD_3D, AC_3D, angCAD,
+                EG, DG, AG, angAGE,
+                Gx, Gz
+            };
+        })();
+
+        /* =========================================================================
+           2. APPLICATION STATE
+           ========================================================================= */
+        const state = {
+            stage: 0,                  // 0: Part (a), 1: Fold, 2: (b)(i), 3: (b)(ii)
+            solutionMode: 'focused',   // 'focused' | 'all'
+            foldDeg: 0,                // current fold angle in degrees [0, 90]
+            targetFoldDeg: null,       // smooth animated fold target
+            isPlayingFold: false,
+            foldDirection: 1,
+
+            // Visual toggles
+            showFaces: true,
+            showMeasures: true,
+            showRef30: true,
+
+            // Spherical Orbit Camera State (relative to target)
+            camTheta: 0.42,            // azimuth around Y
+            camPhi: 0.92,              // polar angle from +Y
+            camRadius: 112,
+            camTarget: new THREE.Vector3(18, 8, 16),
+
+            // Smooth camera transition goals
+            goalTheta: null,
+            goalPhi: null,
+            goalRadius: null,
+            goalTarget: null,
+
+            // Pointer/Touch dragging state
+            isDragging: false,
+            lastPointerX: 0,
+            lastPointerY: 0,
+            pinchStartDist: null,
+            pinchStartRadius: null
+        };
+
+        /* =========================================================================
+           3. THREE.JS SCENE SETUP & GEOMETRIC OBJECTS
+           ========================================================================= */
+        let scene, camera, renderer, rootGroup;
+        const dynamicObjects = {};
+        const labelElements = {};
+
+        // Fixed 3D points (before centering inside rootGroup, rootGroup sits at origin)
+        const PTS = {
+            E: new THREE.Vector3(0, 0, 0),
+            B: new THREE.Vector3(0, 0, MATH_MODEL.BE),
+            C: new THREE.Vector3(MATH_MODEL.BC, 0, MATH_MODEL.BE),
+            D: new THREE.Vector3(MATH_MODEL.ED, 0, 0),
+            F: new THREE.Vector3(MATH_MODEL.BC, 0, 0),
+            G: new THREE.Vector3(MATH_MODEL.Gx, 0, MATH_MODEL.Gz),
+            A: new THREE.Vector3(-MATH_MODEL.AE, 0, 0) // Updated dynamically with foldDeg
+        };
+
+        // Helper: compute vertex A position for any fold angle (in degrees)
+        function computePointA(deg) {
+            const rad = deg * DEG;
+            return new THREE.Vector3(
+                -MATH_MODEL.AE * Math.cos(rad),
+                MATH_MODEL.AE * Math.sin(rad),
+                0
+            );
+        }
+
+        // Helper: build a line segment mesh between two Vector3 points
+        function createSegmentLine(p1, p2, color, dashed = false, opacity = 1.0) {
+            const geom = new THREE.BufferGeometry().setFromPoints([p1.clone(), p2.clone()]);
+            let mat;
+            if (dashed) {
+                mat = new THREE.LineDashedMaterial({
+                    color,
+                    dashSize: 2.2,
+                    gapSize: 1.4,
+                    transparent: opacity < 1,
+                    opacity
+                });
+            } else {
+                mat = new THREE.LineBasicMaterial({
+                    color,
+                    transparent: opacity < 1,
+                    opacity
+                });
+            }
+            const line = new THREE.Line(geom, mat);
+            if (dashed) line.computeLineDistances();
+            return line;
+        }
+
+        // Helper: build a thicker 3D cylinder edge for emphasized geometry
+        function createCylinderEdge(p1, p2, radius, color, opacity = 1.0) {
+            const geom = new THREE.CylinderGeometry(radius, radius, 1, 12);
+            const mat = new THREE.MeshStandardMaterial({
+                color,
+                roughness: 0.35,
+                metalness: 0.1,
+                transparent: opacity < 1,
+                opacity
+            });
+            const mesh = new THREE.Mesh(geom, mat);
+            updateCylinderEdge(mesh, p1, p2);
+            return mesh;
+        }
+
+        function updateCylinderEdge(mesh, p1, p2) {
+            const dir = new THREE.Vector3().subVectors(p2, p1);
+            const len = dir.length();
+            if (len < 1e-5) {
+                mesh.visible = false;
+                return;
+            }
+            mesh.position.copy(p1).addScaledVector(dir, 0.5);
+            mesh.scale.set(1, len, 1);
+            mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        }
+
+        // Helper: create a flat polygon mesh (triangle or quad)
+        function createPolygonMesh(points, color, opacity = 0.25) {
+            const geom = new THREE.BufferGeometry();
+            const positions = [];
+            if (points.length === 3) {
+                positions.push(
+                    points[0].x, points[0].y, points[0].z,
+                    points[1].x, points[1].y, points[1].z,
+                    points[2].x, points[2].y, points[2].z
+                );
+            } else if (points.length === 4) {
+                // Split quad into 2 triangles: (0,1,2) and (0,2,3)
+                positions.push(
+                    points[0].x, points[0].y, points[0].z,
+                    points[1].x, points[1].y, points[1].z,
+                    points[2].x, points[2].y, points[2].z,
+                    points[0].x, points[0].y, points[0].z,
+                    points[2].x, points[2].y, points[2].z,
+                    points[3].x, points[3].y, points[3].z
+                );
+            }
+            geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            geom.computeVertexNormals();
+            const mat = new THREE.MeshStandardMaterial({
+                color,
+                transparent: true,
+                opacity,
+                side: THREE.DoubleSide,
+                depthWrite: false,
+                roughness: 0.6,
+                metalness: 0.05
+            });
+            return new THREE.Mesh(geom, mat);
+        }
+
+        function updateTriangleMesh(mesh, p0, p1, p2) {
+            const pos = mesh.geometry.attributes.position;
+            pos.setXYZ(0, p0.x, p0.y, p0.z);
+            pos.setXYZ(1, p1.x, p1.y, p1.z);
+            pos.setXYZ(2, p2.x, p2.y, p2.z);
+            pos.needsUpdate = true;
+            mesh.geometry.computeVertexNormals();
+        }
+
+        // Helper: right-angle square symbol at vertex V along unit vectors u1 and u2
+        function createRightAngleMarker(V, u1, u2, size = 3.2, color = 0x0f172a) {
+            const p1 = V.clone().addScaledVector(u1, size);
+            const p2 = p1.clone().addScaledVector(u2, size);
+            const p3 = V.clone().addScaledVector(u2, size);
+            const geom = new THREE.BufferGeometry().setFromPoints([p1, p2, p3]);
+            const mat = new THREE.LineBasicMaterial({ color });
+            return new THREE.Line(geom, mat);
+        }
+
+        // Helper: 3D angle arc sector + border curve at vertex V between vectors to P1 and P2
+        function createAngleArc(V, P1, P2, radius, color, fillOpacity = 0.28) {
+            const group = new THREE.Group();
+            const u1 = new THREE.Vector3().subVectors(P1, V).normalize();
+            const u2 = new THREE.Vector3().subVectors(P2, V).normalize();
+            const angle = u1.angleTo(u2);
+            const axis = new THREE.Vector3().crossVectors(u1, u2).normalize();
+
+            const segments = 32;
+            const curvePts = [];
+            const triPositions = [];
+
+            for (let i = 0; i <= segments; i++) {
+                const t = (i / segments) * angle;
+                const dir = u1.clone().applyAxisAngle(axis, t);
+                const pt = V.clone().addScaledVector(dir, radius);
+                curvePts.push(pt);
+            }
+
+            // Sector fill
+            for (let i = 0; i < segments; i++) {
+                triPositions.push(
+                    V.x, V.y, V.z,
+                    curvePts[i].x, curvePts[i].y, curvePts[i].z,
+                    curvePts[i + 1].x, curvePts[i + 1].y, curvePts[i + 1].z
+                );
+            }
+
+            const fillGeom = new THREE.BufferGeometry();
+            fillGeom.setAttribute('position', new THREE.Float32BufferAttribute(triPositions, 3));
+            const fillMat = new THREE.MeshBasicMaterial({
+                color,
+                transparent: true,
+                opacity: fillOpacity,
+                side: THREE.DoubleSide,
+                depthWrite: false
+            });
+            group.add(new THREE.Mesh(fillGeom, fillMat));
+
+            // Arc outline
+            const lineGeom = new THREE.BufferGeometry().setFromPoints(curvePts);
+            const lineMat = new THREE.LineBasicMaterial({ color });
+            group.add(new THREE.Line(lineGeom, lineMat));
+
+            return group;
+        }
+
+        function initThreeScene() {
+            try {
+                const wrapper = document.getElementById('canvas-wrapper');
+                const canvas = document.getElementById('three-canvas');
+
+                scene = new THREE.Scene();
+
+                const width = wrapper.clientWidth || 640;
+                const height = wrapper.clientHeight || 460;
+
+                camera = new THREE.PerspectiveCamera(40, width / height, 0.5, 1000);
+
+                renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(width, height, false);
+
+                // Soft academic studio lighting
+                const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+                scene.add(ambient);
+
+                const keyLight = new THREE.DirectionalLight(0xffffff, 0.65);
+                keyLight.position.set(60, 110, 80);
+                scene.add(keyLight);
+
+                const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.35);
+                fillLight.position.set(-70, 40, -50);
+                scene.add(fillLight);
+
+                // Subtle ground reference grid on y = -0.08
+                const grid = new THREE.GridHelper(160, 20, 0xcbd5e1, 0xe2e8f0);
+                grid.position.set(16, -0.08, 16);
+                grid.material.transparent = true;
+                grid.material.opacity = 0.55;
+                scene.add(grid);
+
+                rootGroup = new THREE.Group();
+                scene.add(rootGroup);
+
+                buildGeometry();
+                buildLabels();
+                attachPointerControls(wrapper);
+                window.addEventListener('resize', handleResize);
+            } catch (err) {
+                console.error('Three.js initialization error:', err);
+            }
+        }
+
+        function buildGeometry() {
+            const { E, B, C, D, F, G } = PTS;
+            PTS.A = computePointA(state.foldDeg);
+            const A = PTS.A;
+
+            // --- 1. BASE TRAPEZIUM BCDE (Always stationary on y = 0) ---
+            dynamicObjects.faceBCDE = createPolygonMesh([B, C, D, E], 0x94a3b8, 0.22);
+            rootGroup.add(dynamicObjects.faceBCDE);
+
+            // Base edges (matching Figure 2 styling: BE and ED dashed, BC and CD solid)
+            dynamicObjects.edgeBC = createCylinderEdge(B, C, 0.36, 0x1e293b);
+            dynamicObjects.edgeCD = createCylinderEdge(C, D, 0.38, 0x1e293b);
+            dynamicObjects.edgeBE = createSegmentLine(B, E, 0x0f766e, true);
+            dynamicObjects.edgeED = createSegmentLine(E, D, 0x475569, true);
+            dynamicObjects.edgeBE_solid = createCylinderEdge(B, E, 0.36, 0x0d9488); // Highlighted in Part (a)
+            rootGroup.add(
+                dynamicObjects.edgeBC,
+                dynamicObjects.edgeCD,
+                dynamicObjects.edgeBE,
+                dynamicObjects.edgeED,
+                dynamicObjects.edgeBE_solid
+            );
+
+            // --- 2. FOLDING FLAP: TRIANGLE ABE ---
+            dynamicObjects.faceABE = createPolygonMesh([A, B, E], 0x3b82f6, 0.28);
+            dynamicObjects.edgeAB = createCylinderEdge(A, B, 0.38, 0x1e293b);
+            dynamicObjects.edgeAE = createSegmentLine(A, E, 0x2563eb, true);
+            dynamicObjects.edgeAE_solid = createCylinderEdge(A, E, 0.38, 0x2563eb);
+            rootGroup.add(
+                dynamicObjects.faceABE,
+                dynamicObjects.edgeAB,
+                dynamicObjects.edgeAE,
+                dynamicObjects.edgeAE_solid
+            );
+
+            // --- 3. THREE ADDED TRIANGULAR SHEETS (ABC, ACD, AED) ---
+            dynamicObjects.faceABC = createPolygonMesh([A, B, C], 0x60a5fa, 0.16);
+            dynamicObjects.faceACD = createPolygonMesh([A, C, D], 0x6366f1, 0.20);
+            dynamicObjects.faceAED = createPolygonMesh([A, E, D], 0x38bdf8, 0.14);
+
+            dynamicObjects.edgeAC = createCylinderEdge(A, C, 0.36, 0x1e293b);
+            dynamicObjects.edgeAD = createCylinderEdge(A, D, 0.36, 0x1e293b);
+
+            rootGroup.add(
+                dynamicObjects.faceABC,
+                dynamicObjects.faceACD,
+                dynamicObjects.faceAED,
+                dynamicObjects.edgeAC,
+                dynamicObjects.edgeAD
+            );
+
+            // --- 4. PART (a) CONSTRUCTIONS: CF, FD, angle arcs BAD (50°) & ADC (70°) ---
+            dynamicObjects.groupPartA = new THREE.Group();
+            dynamicObjects.groupPartA.add(createCylinderEdge(C, F, 0.36, 0x0d9488));
+            dynamicObjects.groupPartA.add(createCylinderEdge(F, D, 0.32, 0xd97706));
+            dynamicObjects.groupPartA.add(createCylinderEdge(C, D, 0.48, 0xd97706));
+            // Right angle markers at E and F on base plane
+            dynamicObjects.groupPartA.add(
+                createRightAngleMarker(E, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), 3.4, 0x0f766e)
+            );
+            dynamicObjects.groupPartA.add(
+                createRightAngleMarker(F, new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), 3.4, 0x0f766e)
+            );
+            // Angle arcs for 50° and 70° (valid when flat)
+            const A_flat = computePointA(0);
+            dynamicObjects.groupPartA.add(createAngleArc(A_flat, D, B, 9.5, 0x2563eb, 0.28));
+            dynamicObjects.groupPartA.add(createAngleArc(D, E, C, 9.0, 0xd97706, 0.30));
+            rootGroup.add(dynamicObjects.groupPartA);
+
+            // --- 5. PART (b)(i) CONSTRUCTIONS: Highlight triangle ACD, EC, angle CAD ---
+            dynamicObjects.groupPartB1 = new THREE.Group();
+            const A_90 = computePointA(90);
+            dynamicObjects.groupPartB1.add(createSegmentLine(E, C, 0x64748b, true));
+            dynamicObjects.groupPartB1.add(createCylinderEdge(A_90, C, 0.50, 0x4f46e5));
+            dynamicObjects.groupPartB1.add(createCylinderEdge(A_90, D, 0.50, 0x4f46e5));
+            dynamicObjects.groupPartB1.add(createCylinderEdge(C, D, 0.50, 0xd97706));
+            dynamicObjects.groupPartB1.add(createAngleArc(A_90, C, D, 13.0, 0x4f46e5, 0.38));
+            // Right-angle markers at E (AE ⊥ ED) and B (EB ⊥ BC)
+            dynamicObjects.groupPartB1.add(
+                createRightAngleMarker(E, new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), 3.4, 0x4f46e5)
+            );
+            dynamicObjects.groupPartB1.add(
+                createRightAngleMarker(B, new THREE.Vector3(0, 0, -1), new THREE.Vector3(1, 0, 0), 3.4, 0x0f766e)
+            );
+            rootGroup.add(dynamicObjects.groupPartB1);
+
+            // --- 6. PART (b)(ii) CONSTRUCTIONS: Dihedral Triangle AEG, G on CD, 30° Ref Ray ---
+            dynamicObjects.groupPartB2 = new THREE.Group();
+            // Highlight triangle AEG in vivid rose
+            dynamicObjects.groupPartB2.add(createPolygonMesh([A_90, E, G], 0xf43f5e, 0.34));
+            dynamicObjects.groupPartB2.add(createCylinderEdge(E, G, 0.48, 0xe11d48));
+            dynamicObjects.groupPartB2.add(createCylinderEdge(A_90, G, 0.48, 0xe11d48));
+            dynamicObjects.groupPartB2.add(createCylinderEdge(A_90, E, 0.48, 0x2563eb));
+            dynamicObjects.groupPartB2.add(createCylinderEdge(C, D, 0.52, 0xd97706));
+            // Arc for dihedral angle AGE (30.4°)
+            dynamicObjects.groupPartB2.add(createAngleArc(G, E, A_90, 13.5, 0xe11d48, 0.42));
+            // Arc for angle EDG (70°)
+            dynamicObjects.groupPartB2.add(createAngleArc(D, E, C, 8.5, 0xd97706, 0.25));
+
+            // Right-angle markers at E (AE ⊥ EG) and G (EG ⊥ CD and AG ⊥ CD)
+            const uEG = new THREE.Vector3().subVectors(G, E).normalize();
+            const uGE = uEG.clone().negate();
+            const uGD = new THREE.Vector3().subVectors(D, G).normalize();
+            const uGA = new THREE.Vector3().subVectors(A_90, G).normalize();
+            dynamicObjects.groupPartB2.add(
+                createRightAngleMarker(E, new THREE.Vector3(0, 1, 0), uEG, 3.6, 0xe11d48)
+            );
+            dynamicObjects.groupPartB2.add(
+                createRightAngleMarker(G, uGE, uGD, 3.6, 0xe11d48)
+            );
+            dynamicObjects.groupPartB2.add(
+                createRightAngleMarker(G, uGA, uGD, 3.6, 0x9f1239)
+            );
+
+            // 30° reference ray from G in the plane AEG (for visual comparison with 30.36°)
+            const refHeight = MATH_MODEL.EG * Math.tan(30 * DEG); // 28.5083 cm (< AE = 28.9254)
+            const P_ref30 = new THREE.Vector3(0, refHeight, 0);
+            dynamicObjects.ref30Line = createSegmentLine(G, P_ref30, 0x0f172a, true);
+            dynamicObjects.groupPartB2.add(dynamicObjects.ref30Line);
+
+            rootGroup.add(dynamicObjects.groupPartB2);
+
+            // --- 7. VERTEX SPHERES ---
+            dynamicObjects.spheres = {};
+            const sphereSpecs = [
+                { key: 'A', pos: A, color: 0x2563eb, r: 0.95 },
+                { key: 'B', pos: B, color: 0x0f172a, r: 0.8 },
+                { key: 'C', pos: C, color: 0x0f172a, r: 0.8 },
+                { key: 'D', pos: D, color: 0x0f172a, r: 0.8 },
+                { key: 'E', pos: E, color: 0x0f766e, r: 0.85 },
+                { key: 'F', pos: F, color: 0x0d9488, r: 0.78 },
+                { key: 'G', pos: G, color: 0xe11d48, r: 0.92 }
+            ];
+            sphereSpecs.forEach(s => {
+                const mesh = new THREE.Mesh(
+                    new THREE.SphereGeometry(s.r, 18, 18),
+                    new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.3 })
+                );
+                mesh.position.copy(s.pos);
+                rootGroup.add(mesh);
+                dynamicObjects.spheres[s.key] = mesh;
+            });
+        }
+
+        /* =========================================================================
+           4. PROJECTED 2D OVERLAY LABELS
+           ========================================================================= */
+        function buildLabels() {
+            const layer = document.getElementById('labels-layer');
+            layer.innerHTML = '';
+
+            const vertexDefs = [
+                { key: 'A', text: 'A', bg: '#2563eb', fg: '#ffffff' },
+                { key: 'B', text: 'B', bg: '#1e293b', fg: '#ffffff' },
+                { key: 'C', text: 'C', bg: '#1e293b', fg: '#ffffff' },
+                { key: 'D', text: 'D', bg: '#1e293b', fg: '#ffffff' },
+                { key: 'E', text: 'E', bg: '#0f766e', fg: '#ffffff' },
+                { key: 'F', text: 'F', bg: '#0d9488', fg: '#ffffff' },
+                { key: 'G', text: 'G', bg: '#e11d48', fg: '#ffffff' }
+            ];
+
+            vertexDefs.forEach(v => {
+                const el = document.createElement('div');
+                el.className = 'label-3d';
+                el.innerHTML = `<span class="vertex-badge" style="background:${v.bg};color:${v.fg}">${v.text}</span>`;
+                layer.appendChild(el);
+                labelElements['V_' + v.key] = el;
+            });
+
+            const measureDefs = [
+                { key: 'AB', html: '45 cm', bg: 'rgba(255,255,255,0.92)', fg: '#1e293b' },
+                { key: 'BC', html: '40 cm', bg: 'rgba(255,255,255,0.92)', fg: '#1e293b' },
+                { key: 'BE', html: 'BE = 34.5 cm', bg: 'rgba(240,253,250,0.95)', fg: '#0f766e' },
+                { key: 'CF', html: 'CF = 34.5 cm', bg: 'rgba(240,253,250,0.95)', fg: '#0f766e' },
+                { key: 'CD', html: 'CD ≈ 36.7 cm', bg: 'rgba(255,251,235,0.96)', fg: '#b45309' },
+                { key: 'AE', html: 'AE ≈ 28.9 cm', bg: 'rgba(239,246,255,0.96)', fg: '#1d4ed8' },
+                { key: 'ED', html: 'ED ≈ 52.5 cm', bg: 'rgba(248,250,252,0.95)', fg: '#334155' },
+                { key: 'AC', html: 'AC ≈ 60.2 cm', bg: 'rgba(238,242,255,0.96)', fg: '#4338ca' },
+                { key: 'AD', html: 'AD ≈ 60.0 cm', bg: 'rgba(238,242,255,0.96)', fg: '#4338ca' },
+                { key: 'EG', html: 'EG ≈ 49.4 cm', bg: 'rgba(255,241,242,0.96)', fg: '#be123c' },
+                { key: 'ANG_BAD', html: '50°', bg: 'rgba(219,234,254,0.95)', fg: '#1d4ed8' },
+                { key: 'ANG_ADC', html: '70°', bg: 'rgba(254,243,199,0.95)', fg: '#b45309' },
+                { key: 'ANG_CAD', html: '∠CAD ≈ 35.5°', bg: 'rgba(79,70,229,0.95)', fg: '#ffffff' },
+                { key: 'ANG_AGE', html: '∠AGE ≈ 30.4°', bg: 'rgba(225,29,72,0.95)', fg: '#ffffff' }
+            ];
+
+            measureDefs.forEach(m => {
+                const el = document.createElement('div');
+                el.className = 'label-3d';
+                el.innerHTML = `<span class="measure-pill" style="background:${m.bg};color:${m.fg}">${m.html}</span>`;
+                layer.appendChild(el);
+                labelElements['M_' + m.key] = el;
+            });
+        }
+
+        function projectToScreen(vec3, width, height) {
+            const v = vec3.clone().project(camera);
+            if (v.z > 1) return null; // Behind camera
+            return {
+                x: (v.x * 0.5 + 0.5) * width,
+                y: (-v.y * 0.5 + 0.5) * height
+            };
+        }
+
+        function placeLabel(el, vec3, visible, width, height, offsetX = 0, offsetY = 0) {
+            if (!el) return;
+            if (!visible) {
+                el.style.opacity = '0';
+                return;
+            }
+            const pos = projectToScreen(vec3, width, height);
+            if (!pos) {
+                el.style.opacity = '0';
+                return;
+            }
+            el.style.opacity = '1';
+            el.style.transform = `translate(${pos.x + offsetX}px, ${pos.y + offsetY}px) translate(-50%, -50%)`;
+        }
+
+        /* =========================================================================
+           5. UPDATE GEOMETRY & VISIBILITY BASED ON FOLD ANGLE & ACTIVE STAGE
+           ========================================================================= */
+        function updateSceneGeometry() {
+            const A = computePointA(state.foldDeg);
+            PTS.A.copy(A);
+
+            const { B, C, D, E, F, G } = PTS;
+            const foldFrac = state.foldDeg / 90; // 0 (flat) -> 1 (folded 90°)
+            const isNearlyFlat = state.foldDeg < 3;
+            const isNearlyFolded = state.foldDeg > 87;
+
+            // Update vertex sphere A
+            dynamicObjects.spheres.A.position.copy(A);
+
+            // Update folding triangle ABE and its edges
+            updateTriangleMesh(dynamicObjects.faceABE, A, B, E);
+            updateCylinderEdge(dynamicObjects.edgeAB, A, B);
+
+            // Update dashed AE line
+            const aePos = dynamicObjects.edgeAE.geometry.attributes.position;
+            aePos.setXYZ(0, A.x, A.y, A.z);
+            aePos.setXYZ(1, E.x, E.y, E.z);
+            aePos.needsUpdate = true;
+            dynamicObjects.edgeAE.computeLineDistances();
+            updateCylinderEdge(dynamicObjects.edgeAE_solid, A, E);
+
+            // Update added pyramid triangular sheets (smoothly appear as fold > 10°)
+            updateTriangleMesh(dynamicObjects.faceABC, A, B, C);
+            updateTriangleMesh(dynamicObjects.faceACD, A, C, D);
+            updateTriangleMesh(dynamicObjects.faceAED, A, E, D);
+            updateCylinderEdge(dynamicObjects.edgeAC, A, C);
+            updateCylinderEdge(dynamicObjects.edgeAD, A, D);
+
+            const pyramidAlpha = Math.max(0, Math.min(1, (state.foldDeg - 15) / 65));
+            const showPyramidParts = state.stage >= 1 && pyramidAlpha > 0.02;
+
+            dynamicObjects.edgeAC.visible = showPyramidParts;
+            dynamicObjects.edgeAD.visible = showPyramidParts;
+            dynamicObjects.edgeAC.material.transparent = pyramidAlpha < 0.99;
+            dynamicObjects.edgeAC.material.opacity = pyramidAlpha;
+            dynamicObjects.edgeAD.material.transparent = pyramidAlpha < 0.99;
+            dynamicObjects.edgeAD.material.opacity = pyramidAlpha;
+
+            // Face visibilities & emphasis per stage
+            dynamicObjects.faceBCDE.visible = state.showFaces;
+            dynamicObjects.faceABE.visible = state.showFaces;
+            dynamicObjects.faceABC.visible = state.showFaces && showPyramidParts;
+            dynamicObjects.faceACD.visible = state.showFaces && showPyramidParts;
+            dynamicObjects.faceAED.visible = state.showFaces && showPyramidParts;
+
+            dynamicObjects.faceABC.material.opacity = 0.14 * pyramidAlpha;
+            dynamicObjects.faceAED.material.opacity = 0.12 * pyramidAlpha;
+            dynamicObjects.faceACD.material.opacity = (state.stage === 2 ? 0.32 : (state.stage === 3 ? 0.24 : 0.16)) * pyramidAlpha;
+            dynamicObjects.faceACD.material.color.setHex(state.stage === 2 ? 0x6366f1 : (state.stage === 3 ? 0x818cf8 : 0x60a5fa));
+
+            // Highlight BE & AE appropriately
+            dynamicObjects.edgeBE_solid.visible = (state.stage === 0);
+            dynamicObjects.edgeAE_solid.visible = (state.stage === 0 || state.stage === 1);
+
+            // Stage-specific construction overlays
+            dynamicObjects.groupPartA.visible = (state.stage === 0 && isNearlyFlat);
+            dynamicObjects.groupPartB1.visible = (state.stage === 2 && isNearlyFolded);
+            dynamicObjects.groupPartB2.visible = (state.stage === 3 && isNearlyFolded);
+            if (dynamicObjects.ref30Line) {
+                dynamicObjects.ref30Line.visible = state.showRef30;
+            }
+
+            // Vertex F & G visibility
+            dynamicObjects.spheres.F.visible = (state.stage === 0 && isNearlyFlat);
+            dynamicObjects.spheres.G.visible = (state.stage === 3 && isNearlyFolded);
+
+            // Update readout & slider UI
+            document.getElementById('fold-angle-readout').textContent = `${Math.round(state.foldDeg)}°`;
+            const slider = document.getElementById('fold-slider');
+            if (Math.abs(parseFloat(slider.value) - state.foldDeg) > 0.2) {
+                slider.value = state.foldDeg;
+            }
+        }
+
+        function updateLabels() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            const w = wrapper.clientWidth;
+            const h = wrapper.clientHeight;
+
+            const { A, B, C, D, E, F, G } = PTS;
+            const isFlat = state.foldDeg < 5;
+            const isFolded = state.foldDeg > 85;
+            const showM = state.showMeasures;
+
+            // Vertex labels with small visual nudges so they don't collide with edges
+            placeLabel(labelElements.V_A, A, true, w, h, 0, -18);
+            placeLabel(labelElements.V_B, B, true, w, h, -16, 12);
+            placeLabel(labelElements.V_C, C, true, w, h, 14, 14);
+            placeLabel(labelElements.V_D, D, true, w, h, 18, -4);
+            placeLabel(labelElements.V_E, E, true, w, h, -14, -14);
+            placeLabel(labelElements.V_F, F, state.stage === 0 && isFlat, w, h, 0, -18);
+            placeLabel(labelElements.V_G, G, state.stage === 3 && isFolded, w, h, 16, 12);
+
+            const mid = (p1, p2) => new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+
+            // Measure labels contextual to each stage so the view stays clean and legible
+            placeLabel(labelElements.M_AB, mid(A, B), showM && (state.stage === 0 || state.stage === 1), w, h, -24, 0);
+            placeLabel(labelElements.M_BC, mid(B, C), showM && (state.stage === 1 || state.stage === 2), w, h, 0, 16);
+            placeLabel(labelElements.M_BE, mid(B, E), showM && state.stage === 0 && isFlat, w, h, 0, 0);
+            placeLabel(labelElements.M_CF, mid(C, F), showM && state.stage === 0 && isFlat, w, h, -12, 0);
+            placeLabel(labelElements.M_CD, mid(C, D), showM && (state.stage === 0 || state.stage === 2), w, h, 26, 6);
+            placeLabel(labelElements.M_AE, mid(A, E), showM && (state.stage === 1 || state.stage === 3) && isFolded, w, h, -32, 0);
+            placeLabel(labelElements.M_ED, mid(E, D), showM && (state.stage === 1 || state.stage === 3), w, h, 0, -14);
+            placeLabel(labelElements.M_AC, mid(A, C), showM && state.stage === 2 && isFolded, w, h, -26, 0);
+            placeLabel(labelElements.M_AD, mid(A, D), showM && state.stage === 2 && isFolded, w, h, 26, -12);
+            placeLabel(labelElements.M_EG, mid(E, G), showM && state.stage === 3 && isFolded, w, h, -16, 12);
+
+            // Angle labels
+            const posAngBAD = A.clone().lerp(B, 0.25).lerp(D, 0.14);
+            placeLabel(labelElements.M_ANG_BAD, posAngBAD, showM && state.stage === 0 && isFlat, w, h, 0, 0);
+
+            const posAngADC = D.clone().lerp(C, 0.28).lerp(E, 0.15);
+            placeLabel(labelElements.M_ANG_ADC, posAngADC, showM && ((state.stage === 0 && isFlat) || (state.stage === 3 && isFolded)), w, h, -6, 0);
+
+            const posAngCAD = A.clone().lerp(C, 0.30).lerp(D, 0.24);
+            placeLabel(labelElements.M_ANG_CAD, posAngCAD, showM && state.stage === 2 && isFolded, w, h, 0, 4);
+
+            const posAngAGE = G.clone().lerp(E, 0.32).lerp(A, 0.22);
+            placeLabel(labelElements.M_ANG_AGE, posAngAGE, showM && state.stage === 3 && isFolded, w, h, 0, -6);
+        }
+
+        /* =========================================================================
+           6. CAMERA CONTROLS (SMOOTH ORBIT + PRESETS + TOUCH)
+           ========================================================================= */
+        function updateCameraPosition() {
+            const x = state.camTarget.x + state.camRadius * Math.sin(state.camPhi) * Math.sin(state.camTheta);
+            const y = state.camTarget.y + state.camRadius * Math.cos(state.camPhi);
+            const z = state.camTarget.z + state.camRadius * Math.sin(state.camPhi) * Math.cos(state.camTheta);
+            camera.position.set(x, y, z);
+            camera.lookAt(state.camTarget);
+        }
+
+        function setCameraPreset(preset) {
+            if (preset === 'figure2') {
+                // Classic exam Figure 2 3D perspective
+                state.goalTheta = 0.22;
+                state.goalPhi = 1.12;
+                state.goalRadius = 116;
+                state.goalTarget = new THREE.Vector3(22, 10, 14);
+            } else if (preset === 'top') {
+                // Overhead view ideal for flat trapezium Part (a)
+                state.goalTheta = 0.0;
+                state.goalPhi = 0.14;
+                state.goalRadius = 118;
+                state.goalTarget = new THREE.Vector3(12, 0, 16);
+            } else if (preset === 'edgeCD') {
+                // Look straight down line CD from past C toward D so plane ACD and plane BCDE
+                // appear as two straight lines meeting at the exact dihedral angle 30.36°!
+                // Vector C -> D is (+cos70°, 0, -sin70°), so camera lies in direction (-cos70°, 0, +sin70°) from G
+                const dirToCamX = -Math.cos(70 * DEG);
+                const dirToCamZ = Math.sin(70 * DEG);
+                state.goalTheta = Math.atan2(dirToCamX, dirToCamZ); // ~ -0.349 rad (-20°)
+                state.goalPhi = 1.46; // Almost eye-level with base plane!
+                state.goalRadius = 104;
+                state.goalTarget = new THREE.Vector3(24, 12, 12);
+            } else if (preset === 'stage2') {
+                // Best view for triangle ACD and angle CAD
+                state.goalTheta = 0.56;
+                state.goalPhi = 1.05;
+                state.goalRadius = 114;
+                state.goalTarget = new THREE.Vector3(24, 12, 14);
+            } else if (preset === 'stage3') {
+                // Angled view showing triangle AEG clearly inside the pyramid
+                state.goalTheta = -0.25;
+                state.goalPhi = 1.16;
+                state.goalRadius = 110;
+                state.goalTarget = new THREE.Vector3(22, 11, 14);
+            }
+        }
+
+        function resetView() {
+            if (state.stage === 0) setCameraPreset('top');
+            else if (state.stage === 1) setCameraPreset('figure2');
+            else if (state.stage === 2) setCameraPreset('stage2');
+            else setCameraPreset('stage3');
+        }
+
+        function cancelCameraTween() {
+            state.goalTheta = null;
+            state.goalPhi = null;
+            state.goalRadius = null;
+            state.goalTarget = null;
+        }
+
+        function attachPointerControls(el) {
+            // Mouse drag orbit
+            el.addEventListener('mousedown', (e) => {
+                cancelCameraTween();
+                state.isDragging = true;
+                state.lastPointerX = e.clientX;
+                state.lastPointerY = e.clientY;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!state.isDragging) return;
+                const dx = e.clientX - state.lastPointerX;
+                const dy = e.clientY - state.lastPointerY;
+                state.lastPointerX = e.clientX;
+                state.lastPointerY = e.clientY;
+
+                state.camTheta -= dx * 0.0075;
+                state.camPhi = Math.max(0.08, Math.min(Math.PI * 0.49, state.camPhi - dy * 0.0075));
+            });
+
+            window.addEventListener('mouseup', () => {
+                state.isDragging = false;
+            });
+
+            // Mouse wheel zoom
+            el.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                cancelCameraTween();
+                state.camRadius = Math.max(48, Math.min(200, state.camRadius + e.deltaY * 0.08));
+            }, { passive: false });
+
+            // Touch drag & pinch-to-zoom
+            el.addEventListener('touchstart', (e) => {
+                cancelCameraTween();
+                if (e.touches.length === 1) {
+                    state.isDragging = true;
+                    state.lastPointerX = e.touches[0].clientX;
+                    state.lastPointerY = e.touches[0].clientY;
+                } else if (e.touches.length === 2) {
+                    state.isDragging = false;
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    state.pinchStartDist = Math.hypot(dx, dy);
+                    state.pinchStartRadius = state.camRadius;
+                }
+            }, { passive: true });
+
+            el.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && state.isDragging) {
+                    const dx = e.touches[0].clientX - state.lastPointerX;
+                    const dy = e.touches[0].clientY - state.lastPointerY;
+                    state.lastPointerX = e.touches[0].clientX;
+                    state.lastPointerY = e.touches[0].clientY;
+                    state.camTheta -= dx * 0.0085;
+                    state.camPhi = Math.max(0.08, Math.min(Math.PI * 0.49, state.camPhi - dy * 0.0085));
+                } else if (e.touches.length === 2 && state.pinchStartDist) {
+                    const dx = e.touches[0].clientX - e.touches[1].clientX;
+                    const dy = e.touches[0].clientY - e.touches[1].clientY;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist > 10) {
+                        const scale = state.pinchStartDist / dist;
+                        state.camRadius = Math.max(48, Math.min(200, state.pinchStartRadius * scale));
+                    }
+                }
+            }, { passive: true });
+
+            el.addEventListener('touchend', () => {
+                state.isDragging = false;
+                state.pinchStartDist = null;
+            });
+        }
+
+        function handleResize() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!wrapper || !renderer || !camera) return;
+            const w = wrapper.clientWidth;
+            const h = wrapper.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+        }
+
+        /* =========================================================================
+           7. STAGE NAVIGATION, FOLD ANIMATION & UI SYNC
+           ========================================================================= */
+        const STAGE_INFO = [
+            {
+                banner: 'Part (a): Flat trapezium ABCD — equal heights BE = CF',
+                legendTitle: 'Part (a): Finding CD',
+                legend: [
+                    { color: '#0d9488', text: 'Perpendicular heights BE = CF = 45 sin 50°' },
+                    { color: '#d97706', text: 'Target side CD = CF / sin 70° ≈ 36.7 cm' }
+                ]
+            },
+            {
+                banner: 'Part (b): Folding △ABE 90° along BE to form pyramid A-BCDE',
+                legendTitle: 'Folding 2D Sheet → 3D Pyramid',
+                legend: [
+                    { color: '#2563eb', text: 'AE rotates 90° upward (AE ⊥ plane BCDE)' },
+                    { color: '#60a5fa', text: '3 triangular sheets close faces ABC, ACD, AED' }
+                ]
+            },
+            {
+                banner: 'Part (b)(i): Highlighting △ACD to apply the Cosine Formula',
+                legendTitle: 'Part (b)(i): Finding ∠CAD',
+                legend: [
+                    { color: '#4f46e5', text: 'AC ≈ 60.2 cm, AD ≈ 60.0 cm, ∠CAD ≈ 35.5°' },
+                    { color: '#d97706', text: 'Opposite side CD ≈ 36.7 cm' }
+                ]
+            },
+            {
+                banner: 'Part (b)(ii): Dihedral angle ∠AGE between plane ACD & plane BCDE',
+                legendTitle: 'Part (b)(ii): Dihedral Angle',
+                legend: [
+                    { color: '#e11d48', text: 'Right △AEG: EG ⊥ CD, AG ⊥ CD, ∠AGE ≈ 30.4°' },
+                    { color: '#0f172a', text: 'Dashed 30° reference ray (slightly below AG)' }
+                ]
+            }
+        ];
+
+        function selectStage(idx) {
+            state.stage = idx;
+            state.isPlayingFold = false;
+            updatePlayButtonUI();
+
+            // Set smooth fold target & ideal camera preset for each stage
+            if (idx === 0) {
+                state.targetFoldDeg = 0;
+                setCameraPreset('top');
+            } else if (idx === 1) {
+                // Start from current fold or gently animate from 0 to 90 if already flat
+                if (state.foldDeg < 10) {
+                    state.targetFoldDeg = 90;
+                } else {
+                    state.targetFoldDeg = 90;
+                }
+                setCameraPreset('figure2');
+            } else if (idx === 2) {
+                state.targetFoldDeg = 90;
+                setCameraPreset('stage2');
+            } else if (idx === 3) {
+                state.targetFoldDeg = 90;
+                setCameraPreset('stage3');
+            }
+
+            // Update stage tab button styling
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`tab-stage-${i}`);
+                if (i === idx) {
+                    btn.className = 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-indigo-600 text-white shadow-md';
+                } else {
+                    btn.className = 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80';
+                }
+            }
+
+            // Update banner & legend
+            const info = STAGE_INFO[idx];
+            document.getElementById('stage-banner').textContent = info.banner;
+            document.getElementById('legend-title').textContent = info.legendTitle;
+            document.getElementById('legend-items').innerHTML = info.legend.map(item => `
+                <div class="flex items-start gap-1.5">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full mt-0.5 shrink-0" style="background:${item.color}"></span>
+                    <span class="leading-tight">${item.text}</span>
+                </div>
+            `).join('');
+
+            // Update solution panel visibility/highlighting
+            renderSolutionVisibility();
+
+            // Update footer navigation buttons
+            document.getElementById('step-counter').textContent = `Step ${idx + 1} of 4`;
+            document.getElementById('btn-prev-step').disabled = (idx === 0);
+            document.getElementById('btn-next-step').disabled = (idx === 3);
+        }
+
+        function stepStage(delta) {
+            const next = Math.max(0, Math.min(3, state.stage + delta));
+            if (next !== state.stage) selectStage(next);
+        }
+
+        function setSolutionMode(mode) {
+            state.solutionMode = mode;
+            const btnFocused = document.getElementById('mode-focused');
+            const btnAll = document.getElementById('mode-all');
+            if (mode === 'focused') {
+                btnFocused.className = 'px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm transition';
+                btnAll.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+            } else {
+                btnAll.className = 'px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm transition';
+                btnFocused.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+            }
+            renderSolutionVisibility();
+        }
+
+        function renderSolutionVisibility() {
+            for (let i = 0; i < 4; i++) {
+                const card = document.getElementById(`sol-stage-${i}`);
+                if (!card) continue;
+                if (state.solutionMode === 'focused') {
+                    card.style.display = (i === state.stage) ? 'block' : 'none';
+                    card.classList.remove('opacity-60');
+                } else {
+                    card.style.display = 'block';
+                    if (i === state.stage) {
+                        card.classList.remove('opacity-60');
+                        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    } else {
+                        card.classList.add('opacity-60');
+                    }
+                }
+            }
+        }
+
+        function toggleFoldAnimation() {
+            state.targetFoldDeg = null;
+            if (state.isPlayingFold) {
+                state.isPlayingFold = false;
+            } else {
+                // Switch to Stage 1 if on Part (a) so user sees the full 3D pyramid sheets form!
+                if (state.stage === 0) {
+                    state.stage = 1;
+                    // Update tabs without overriding fold
+                    for (let i = 0; i < 4; i++) {
+                        const btn = document.getElementById(`tab-stage-${i}`);
+                        btn.className = (i === 1)
+                            ? 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-indigo-600 text-white shadow-md'
+                            : 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80';
+                    }
+                    setCameraPreset('figure2');
+                    renderSolutionVisibility();
+                }
+                state.isPlayingFold = true;
+                state.foldDirection = (state.foldDeg >= 88) ? -1 : 1;
+            }
+            updatePlayButtonUI();
+        }
+
+        function updatePlayButtonUI() {
+            const label = document.getElementById('btn-play-label');
+            const icon = document.getElementById('icon-play');
+            if (state.isPlayingFold) {
+                label.textContent = 'Pause Fold';
+                icon.innerHTML = '<path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/>';
+            } else {
+                label.textContent = (state.foldDeg >= 88) ? 'Unfold / Fold' : 'Animate Fold';
+                icon.innerHTML = '<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>';
+            }
+        }
+
+        function updateVisualToggles() {
+            state.showFaces = document.getElementById('toggle-faces').checked;
+            state.showMeasures = document.getElementById('toggle-measures').checked;
+            state.showRef30 = document.getElementById('toggle-ref30').checked;
+        }
+
+        /* =========================================================================
+           8. MAIN ANIMATION LOOP
+           ========================================================================= */
+        function animateLoop() {
+            requestAnimationFrame(animateLoop);
+
+            // 1. Handle fold animation (either Play/Pause loop or stage target tween)
+            if (state.isPlayingFold) {
+                state.foldDeg += state.foldDirection * 0.95;
+                if (state.foldDeg >= 90) {
+                    state.foldDeg = 90;
+                    state.isPlayingFold = false;
+                    updatePlayButtonUI();
+                } else if (state.foldDeg <= 0) {
+                    state.foldDeg = 0;
+                    state.foldDirection = 1;
+                }
+            } else if (state.targetFoldDeg !== null) {
+                const diff = state.targetFoldDeg - state.foldDeg;
+                if (Math.abs(diff) < 0.25) {
+                    state.foldDeg = state.targetFoldDeg;
+                    state.targetFoldDeg = null;
+                } else {
+                    state.foldDeg += diff * 0.09;
+                }
+            }
+
+            // 2. Handle smooth camera preset transitions
+            const camLerp = 0.08;
+            if (state.goalTheta !== null) {
+                // Shortest angular interpolation
+                let dTheta = state.goalTheta - state.camTheta;
+                while (dTheta > Math.PI) dTheta -= 2 * Math.PI;
+                while (dTheta < -Math.PI) dTheta += 2 * Math.PI;
+                state.camTheta += dTheta * camLerp;
+
+                state.camPhi += (state.goalPhi - state.camPhi) * camLerp;
+                state.camRadius += (state.goalRadius - state.camRadius) * camLerp;
+                state.camTarget.lerp(state.goalTarget, camLerp);
+
+                if (
+                    Math.abs(dTheta) < 0.002 &&
+                    Math.abs(state.goalPhi - state.camPhi) < 0.002 &&
+                    Math.abs(state.goalRadius - state.camRadius) < 0.1 &&
+                    state.camTarget.distanceTo(state.goalTarget) < 0.1
+                ) {
+                    cancelCameraTween();
+                }
+            }
+
+            // 3. Sync Three.js scene, camera, render, and 2D labels
+            updateSceneGeometry();
+            updateCameraPosition();
+            renderer.render(scene, camera);
+            updateLabels();
+        }
+
+        /* =========================================================================
+           9. INITIALIZATION ON WINDOW LOAD
+           ========================================================================= */
+        window.onload = function () {
+            // Render all LaTeX expressions using KaTeX auto-render
+            try {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } catch (err) {
+                console.error('KaTeX rendering error:', err);
+            }
+
+            // Wire fold slider input
+            const slider = document.getElementById('fold-slider');
+            slider.addEventListener('input', (e) => {
+                state.isPlayingFold = false;
+                state.targetFoldDeg = null;
+                state.foldDeg = parseFloat(e.target.value);
+                if (state.foldDeg > 5 && state.stage === 0) {
+                    // Gently switch to Fold view when user folds from flat state
+                    state.stage = 1;
+                    for (let i = 0; i < 4; i++) {
+                        const btn = document.getElementById(`tab-stage-${i}`);
+                        btn.className = (i === 1)
+                            ? 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-indigo-600 text-white shadow-md'
+                            : 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80';
+                    }
+                    renderSolutionVisibility();
+                }
+                updatePlayButtonUI();
+            });
+
+            // Initialize 3D scene and launch on Part (a)
+            initThreeScene();
+            selectStage(0);
+            updateCameraPosition();
+            animateLoop();
+        };
+    </script>
+</body>
+</html>
