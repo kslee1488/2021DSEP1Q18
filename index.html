@@ -23,7 +23,7 @@
 
     <style>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
         }
@@ -144,16 +144,16 @@
                     18
                 </div>
                 <div>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+                    <h1 id="hdr-title" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
                         3D Trigonometry: Folded Trapezium Pyramid
                     </h1>
-                    <p class="text-xs text-slate-500">
+                    <p id="hdr-subtitle" class="text-xs text-slate-500">
                         Interactive 3D Animation &amp; Complete Step-by-Step LaTeX Solution
                     </p>
                 </div>
             </div>
 
-            <!-- Quick Answer Summary Pills -->
+            <!-- Right Controls: Quick Answer Summary Pills + Language Switcher -->
             <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
                 <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
                     (a) $CD \approx 36.7\text{ cm}$
@@ -161,9 +161,19 @@
                 <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
                     (b)(i) $\angle CAD \approx 35.5^\circ$
                 </span>
-                <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
+                <span id="pill-b2" class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
                     (b)(ii) Yes ($\approx 30.4^\circ &gt; 30^\circ$)
                 </span>
+
+                <!-- English / Traditional Chinese Toggle Button -->
+                <div class="inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200 shadow-inner ml-1" role="group" aria-label="Language Switcher">
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm">
+                        EN
+                    </button>
+                    <button id="btn-lang-zh" onclick="setLanguage('zh')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900">
+                        繁體中文
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -177,20 +187,20 @@
             <!-- Stage Selector Tabs -->
             <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
                 <button id="tab-stage-0" onclick="selectStage(0)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
-                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (a)</span>
-                    <span>Flat Trapezium</span>
+                    <span id="tab-sub-0" class="text-[11px] uppercase tracking-wider opacity-75">Part (a)</span>
+                    <span id="tab-title-0">Flat Trapezium</span>
                 </button>
                 <button id="tab-stage-1" onclick="selectStage(1)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
-                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (b)</span>
-                    <span>Fold to Pyramid</span>
+                    <span id="tab-sub-1" class="text-[11px] uppercase tracking-wider opacity-75">Part (b)</span>
+                    <span id="tab-title-1">Fold to Pyramid</span>
                 </button>
                 <button id="tab-stage-2" onclick="selectStage(2)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
-                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (b)(i)</span>
-                    <span>Find $\angle CAD$</span>
+                    <span id="tab-sub-2" class="text-[11px] uppercase tracking-wider opacity-75">Part (b)(i)</span>
+                    <span id="tab-title-2">Find $\angle CAD$</span>
                 </button>
                 <button id="tab-stage-3" onclick="selectStage(3)" class="stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center">
-                    <span class="text-[11px] uppercase tracking-wider opacity-75">Part (b)(ii)</span>
-                    <span>Dihedral Angle</span>
+                    <span id="tab-sub-3" class="text-[11px] uppercase tracking-wider opacity-75">Part (b)(ii)</span>
+                    <span id="tab-title-3">Dihedral Angle</span>
                 </button>
             </div>
 
@@ -204,13 +214,13 @@
                     </div>
                     <!-- Camera Preset Buttons -->
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="setCameraPreset('figure2')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
+                        <button id="btn-cam-fig2" onclick="setCameraPreset('figure2')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
                             Figure 2 View
                         </button>
-                        <button onclick="setCameraPreset('top')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
+                        <button id="btn-cam-top" onclick="setCameraPreset('top')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 transition">
                             Top View
                         </button>
-                        <button onclick="setCameraPreset('edgeCD')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 transition" title="Look directly along line CD to see the dihedral angle true-to-scale">
+                        <button id="btn-cam-edge" onclick="setCameraPreset('edgeCD')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 transition" title="Look directly along line CD to see the dihedral angle true-to-scale">
                             Edge-On $CD$
                         </button>
                     </div>
@@ -231,7 +241,7 @@
 
                     <!-- Live Fold Angle Indicator (Top Right of Canvas) -->
                     <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm pointer-events-none">
-                        Fold Angle: <span id="fold-angle-readout" class="text-indigo-600 font-bold">0°</span>
+                        <span id="fold-angle-label">Fold Angle:</span> <span id="fold-angle-readout" class="text-indigo-600 font-bold">0°</span>
                     </div>
                 </div>
 
@@ -248,8 +258,8 @@
 
                         <div class="flex-1 flex flex-col gap-1">
                             <div class="flex justify-between text-[11px] font-semibold text-slate-500">
-                                <span>$0^\circ$ (Flat Sheet $ABCD$)</span>
-                                <span>$90^\circ$ (Vertical $AE \perp BCDE$)</span>
+                                <span id="slider-label-0">$0^\circ$ (Flat Sheet $ABCD$)</span>
+                                <span id="slider-label-90">$90^\circ$ (Vertical $AE \perp BCDE$)</span>
                             </div>
                             <input id="fold-slider" type="range" min="0" max="90" step="0.5" value="0" class="fold-slider w-full" aria-label="Fold angle slider">
                         </div>
@@ -260,19 +270,19 @@
                         <div class="flex flex-wrap items-center gap-3">
                             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
                                 <input id="toggle-faces" type="checkbox" checked onchange="updateVisualToggles()" class="rounded text-indigo-600 focus:ring-indigo-500">
-                                <span>Pyramid Faces</span>
+                                <span id="lbl-toggle-faces">Pyramid Faces</span>
                             </label>
                             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
                                 <input id="toggle-measures" type="checkbox" checked onchange="updateVisualToggles()" class="rounded text-indigo-600 focus:ring-indigo-500">
-                                <span>Length &amp; Angle Labels</span>
+                                <span id="lbl-toggle-measures">Length &amp; Angle Labels</span>
                             </label>
                             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
                                 <input id="toggle-ref30" type="checkbox" checked onchange="updateVisualToggles()" class="rounded text-rose-600 focus:ring-rose-500">
-                                <span>$30^\circ$ Reference Ray</span>
+                                <span id="lbl-toggle-ref30">$30^\circ$ Reference Ray</span>
                             </label>
                         </div>
 
-                        <button onclick="resetView()" class="text-slate-500 hover:text-indigo-600 font-medium underline underline-offset-2 transition">
+                        <button id="btn-reset-cam" onclick="resetView()" class="text-slate-500 hover:text-indigo-600 font-medium underline underline-offset-2 transition">
                             Reset Camera
                         </button>
                     </div>
@@ -282,21 +292,11 @@
             <!-- Problem Statement Reference Card (Collapsible on mobile, always handy) -->
             <details class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden group">
                 <summary class="px-4 py-3 cursor-pointer flex items-center justify-between font-semibold text-sm text-slate-800 hover:bg-slate-50 transition select-none">
-                    <span>Original Problem Statement (Question 18)</span>
-                    <span class="text-xs text-indigo-600 group-open:hidden">Show</span>
-                    <span class="text-xs text-indigo-600 hidden group-open:inline">Hide</span>
+                    <span id="prob-summary-title">Original Problem Statement (Question 18)</span>
+                    <span id="prob-show-lbl" class="text-xs text-indigo-600 group-open:hidden">Show</span>
+                    <span id="prob-hide-lbl" class="text-xs text-indigo-600 hidden group-open:inline">Hide</span>
                 </summary>
-                <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-700 space-y-2 border-t border-slate-100 leading-relaxed">
-                    <p>
-                        <strong>18. (a)</strong> A thin metal sheet $ABCD$ is in the shape of a trapezium, where $AD \parallel BC$. It is given that $AB = 45\text{ cm}$, $\angle ADC = 70^\circ$ and $\angle BAD = 50^\circ$. Find $CD$. <span class="text-slate-400">(2 marks)</span>
-                    </p>
-                    <p>
-                        <strong>(b)</strong> The metal sheet $ABCD$ described in (a) is now given. Let $E$ be a point lying on $AD$ such that $BE$ is perpendicular to $AD$. The metal sheet is folded along $BE$ such that $AE$ is perpendicular to the plane $BCDE$. Three thin triangular metal sheets are placed to this folded metal sheet to form a pyramid (see Figure 2). It is found that $BC = 40\text{ cm}$.
-                    </p>
-                    <ul class="list-none pl-4 space-y-1">
-                        <li><strong>(i)</strong> Find $\angle CAD$.</li>
-                        <li><strong>(ii)</strong> Does the angle between the plane $ACD$ and the plane $BCDE$ exceed $30^\circ$? Explain your answer. <span class="text-slate-400">(5 marks)</span></li>
-                    </ul>
+                <div id="prob-body" class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-700 space-y-2 border-t border-slate-100 leading-relaxed">
                 </div>
             </details>
         </section>
@@ -306,7 +306,7 @@
             <div class="bg-white rounded-2xl shadow-md border border-slate-200 flex flex-col overflow-hidden lg:max-h-[760px]">
                 <!-- Solution Panel Header -->
                 <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
-                    <h2 class="font-bold text-sm sm:text-base text-slate-900">Step-by-Step Solution</h2>
+                    <h2 id="sol-panel-title" class="font-bold text-sm sm:text-base text-slate-900">Step-by-Step Solution</h2>
                     <div class="inline-flex rounded-lg bg-slate-200/70 p-0.5 text-xs font-semibold">
                         <button id="mode-focused" onclick="setSolutionMode('focused')" class="px-2.5 py-1 rounded-md bg-white text-indigo-700 shadow-sm transition">
                             Active Step
@@ -317,148 +317,8 @@
                     </div>
                 </div>
 
-                <!-- Scrollable LaTeX Steps Body -->
+                <!-- Scrollable LaTeX Steps Body (Populated dynamically per active language) -->
                 <div id="solution-body" class="p-4 sm:p-5 space-y-5 overflow-y-auto solution-scroll text-sm leading-relaxed text-slate-700">
-
-                    <!-- STEP 0: PART (a) -->
-                    <article id="sol-stage-0" class="sol-card rounded-2xl border-2 border-amber-200 bg-amber-50/30 p-4 transition-all">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
-                                Part (a) &bull; 2 Marks
-                            </span>
-                            <button onclick="selectStage(0)" class="text-xs font-semibold text-amber-700 hover:underline">
-                                Show in 3D &rarr;
-                            </button>
-                        </div>
-                        <h3 class="font-bold text-slate-900 text-base mb-2">Find the length of $CD$</h3>
-
-                        <p class="mb-2">
-                            Drop perpendiculars $BE \perp AD$ and $CF \perp AD$ onto $AD$, where $E$ and $F$ lie on $AD$. Since $AD \parallel BC$, the height between the two parallel sides is constant:
-                        </p>
-                        $$BE = CF$$
-
-                        <p class="mt-3 mb-1">
-                            In right-angled $\triangle ABE$ (with $\angle AEB = 90^\circ$):
-                        </p>
-                        $$BE = AB \sin \angle BAD = 45 \sin 50^\circ \approx 34.4720\text{ cm}$$
-
-                        <p class="mt-3 mb-1">
-                            In right-angled $\triangle CDF$ (with $\angle CFD = 90^\circ$):
-                        </p>
-                        $$\sin \angle ADC = \frac{CF}{CD} = \frac{BE}{CD}$$
-                        $$CD = \frac{45 \sin 50^\circ}{\sin 70^\circ} \approx 36.6843\text{ cm}$$
-
-                        <div class="mt-3 p-3 rounded-xl bg-white border border-amber-200 text-slate-900 font-semibold flex items-center justify-between">
-                            <span>Final Answer (a):</span>
-                            <span class="text-amber-800">$CD \approx 36.7\text{ cm}$ <span class="text-xs font-normal text-slate-500">(corr. to 3 sig. fig.)</span></span>
-                        </div>
-                    </article>
-
-                    <!-- STEP 1: FOLDING GEOMETRY SETUP -->
-                    <article id="sol-stage-1" class="sol-card rounded-2xl border-2 border-blue-200 bg-blue-50/30 p-4 transition-all">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full">
-                                Part (b) Setup &bull; 2D $\to$ 3D
-                            </span>
-                            <button onclick="selectStage(1)" class="text-xs font-semibold text-blue-700 hover:underline">
-                                Animate Fold &rarr;
-                            </button>
-                        </div>
-                        <h3 class="font-bold text-slate-900 text-base mb-2">Key Lengths After Folding Along $BE$</h3>
-
-                        <p class="mb-2">
-                            Before folding, $BE \perp AD$, $CF \perp AD$, and $BC \parallel EF$, so $EBCF$ is a rectangle with $EF = BC = 40\text{ cm}$ and $\angle EBC = \angle BED = 90^\circ$.
-                        </p>
-
-                        <p class="mt-2 mb-1"><strong>1. Vertical height $AE$</strong> (from right-angled $\triangle ABE$):</p>
-                        $$AE = AB \cos 50^\circ = 45 \cos 50^\circ \approx 28.9254\text{ cm}$$
-
-                        <p class="mt-2 mb-1"><strong>2. Base edge $ED$</strong> (using right-angled $\triangle CDF$):</p>
-                        $$FD = \frac{CF}{\tan 70^\circ} = \frac{45 \sin 50^\circ}{\tan 70^\circ} \approx 12.5468\text{ cm}$$
-                        $$ED = EF + FD = 40 + 12.5468 \approx 52.5468\text{ cm}$$
-
-                        <p class="mt-2 text-xs text-blue-900 bg-blue-100/70 rounded-xl p-2.5">
-                            <strong>Crucial 3D Fact:</strong> After folding by $90^\circ$, $AE \perp \text{plane } BCDE$. Hence $AE$ is perpendicular to <em>every</em> line in the base passing through $E$ (i.e., $AE \perp EB$, $AE \perp EC$, $AE \perp ED$, and $AE \perp EG$).
-                        </p>
-                    </article>
-
-                    <!-- STEP 2: PART (b)(i) -->
-                    <article id="sol-stage-2" class="sol-card rounded-2xl border-2 border-indigo-200 bg-indigo-50/30 p-4 transition-all">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-1 rounded-full">
-                                Part (b)(i)
-                            </span>
-                            <button onclick="selectStage(2)" class="text-xs font-semibold text-indigo-700 hover:underline">
-                                Highlight $\triangle ACD$ &rarr;
-                            </button>
-                        </div>
-                        <h3 class="font-bold text-slate-900 text-base mb-2">Find $\angle CAD$</h3>
-
-                        <p class="mb-2">
-                            To find $\angle CAD$, we compute the three sides of $\triangle ACD$ and apply the Cosine Formula. We already have $CD \approx 36.6843\text{ cm}$.
-                        </p>
-
-                        <p class="mt-2 mb-1"><strong>Step 1: Find $AD$</strong> in right-angled $\triangle AED$ ($\angle AED = 90^\circ$):</p>
-                        $$AD = \sqrt{AE^2 + ED^2} = \sqrt{(28.9254)^2 + (52.5468)^2}$$
-                        $$AD \approx \sqrt{3597.8455} \approx 59.9820\text{ cm}$$
-
-                        <p class="mt-2 mb-1"><strong>Step 2: Find $AC$</strong> using $\triangle AEC$ ($\angle AEC = 90^\circ$) and $\triangle EBC$ ($\angle EBC = 90^\circ$):</p>
-                        $$AC^2 = AE^2 + EC^2 = \underbrace{(AE^2 + BE^2)}_{=\,AB^2} + BC^2$$
-                        $$AC = \sqrt{AB^2 + BC^2} = \sqrt{45^2 + 40^2} = \sqrt{3625} \approx 60.2080\text{ cm}$$
-
-                        <p class="mt-2 mb-1"><strong>Step 3: Cosine Formula in $\triangle ACD$:</strong></p>
-                        $$\cos \angle CAD = \frac{AC^2 + AD^2 - CD^2}{2 \cdot AC \cdot AD}$$
-                        $$\cos \angle CAD \approx \frac{3625 + 3597.8455 - 1345.7405}{2(60.2080)(59.9820)} \approx 0.813689$$
-                        $$\angle CAD \approx 35.542^\circ$$
-
-                        <div class="mt-3 p-3 rounded-xl bg-white border border-indigo-200 text-slate-900 font-semibold flex items-center justify-between">
-                            <span>Final Answer (b)(i):</span>
-                            <span class="text-indigo-700">$\angle CAD \approx 35.5^\circ$ <span class="text-xs font-normal text-slate-500">(corr. to 3 sig. fig.)</span></span>
-                        </div>
-                    </article>
-
-                    <!-- STEP 3: PART (b)(ii) -->
-                    <article id="sol-stage-3" class="sol-card rounded-2xl border-2 border-rose-200 bg-rose-50/30 p-4 transition-all">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-1 rounded-full">
-                                Part (b)(ii)
-                            </span>
-                            <button onclick="selectStage(3); setCameraPreset('edgeCD')" class="text-xs font-semibold text-rose-700 hover:underline">
-                                Edge-On View &rarr;
-                            </button>
-                        </div>
-                        <h3 class="font-bold text-slate-900 text-base mb-2">Angle Between Plane $ACD$ and Plane $BCDE$</h3>
-
-                        <p class="mb-2">
-                            <strong>Step 1: Identify the angle.</strong><br>
-                            The line of intersection of planes $ACD$ and $BCDE$ is $CD$. Let $G$ be the foot of the perpendicular from $E$ to $CD$ (so $EG \perp CD$).
-                        </p>
-                        <p class="mb-2">
-                            Since $AE \perp \text{plane } BCDE$, we have $AE \perp CD$. Together with $EG \perp CD$, it follows that $CD \perp \text{plane } AEG$, and therefore $AG \perp CD$.
-                        </p>
-                        <p class="mb-2">
-                            Hence, the required angle between plane $ACD$ and plane $BCDE$ is $\angle AGE$.
-                        </p>
-
-                        <p class="mt-2 mb-1"><strong>Step 2: Find $EG$</strong> in right-angled $\triangle EGD$ ($\angle EGD = 90^\circ$):</p>
-                        $$EG = ED \sin \angle EDG = ED \sin 70^\circ$$
-                        $$EG \approx 52.5468 \sin 70^\circ \approx 49.3778\text{ cm}$$
-
-                        <p class="mt-2 mb-1"><strong>Step 3: Find $\angle AGE$</strong> in right-angled $\triangle AEG$ ($\angle AEG = 90^\circ$):</p>
-                        $$\tan \angle AGE = \frac{AE}{EG} \approx \frac{28.9254}{49.3778} \approx 0.58580$$
-                        $$\angle AGE \approx 30.362^\circ \approx 30.4^\circ$$
-
-                        <div class="mt-3 p-3 rounded-xl bg-white border border-rose-200 text-slate-900">
-                            <div class="font-semibold flex items-center justify-between gap-2">
-                                <span>Conclusion (b)(ii):</span>
-                                <span class="text-rose-700">$\angle AGE \approx 30.4^\circ &gt; 30^\circ$</span>
-                            </div>
-                            <p class="text-xs text-slate-600 mt-1">
-                                Since $30.36^\circ &gt; 30^\circ$, <strong>yes</strong>, the angle between the plane $ACD$ and the plane $BCDE$ exceeds $30^\circ$.
-                            </p>
-                        </div>
-                    </article>
-
                 </div>
 
                 <!-- Bottom Next/Prev Navigation inside Solution Panel -->
@@ -523,6 +383,7 @@
            2. APPLICATION STATE
            ========================================================================= */
         const state = {
+            lang: 'en',                // 'en' | 'zh' (Traditional Chinese)
             stage: 0,                  // 0: Part (a), 1: Fold, 2: (b)(i), 3: (b)(ii)
             solutionMode: 'focused',   // 'focused' | 'all'
             foldDeg: 0,                // current fold angle in degrees [0, 90]
@@ -1274,42 +1135,566 @@
         }
 
         /* =========================================================================
-           7. STAGE NAVIGATION, FOLD ANIMATION & UI SYNC
+           7. BILINGUAL I18N (ENGLISH & TRADITIONAL CHINESE), STAGE NAVIGATION & UI SYNC
            ========================================================================= */
-        const STAGE_INFO = [
-            {
-                banner: 'Part (a): Flat trapezium ABCD — equal heights BE = CF',
-                legendTitle: 'Part (a): Finding CD',
-                legend: [
-                    { color: '#0d9488', text: 'Perpendicular heights BE = CF = 45 sin 50°' },
-                    { color: '#d97706', text: 'Target side CD = CF / sin 70° ≈ 36.7 cm' }
-                ]
+        const I18N = {
+            en: {
+                docTitle: 'Question 18: 3D Trigonometry & Pyramid Folding Interactive Solution',
+                hdrTitle: '3D Trigonometry: Folded Trapezium Pyramid',
+                hdrSubtitle: 'Interactive 3D Animation & Complete Step-by-Step LaTeX Solution',
+                pillB2: String.raw`(b)(ii) Yes ($\approx 30.4^\circ > 30^\circ$)`,
+                tabs: [
+                    { sub: 'Part (a)', title: 'Flat Trapezium' },
+                    { sub: 'Part (b)', title: 'Fold to Pyramid' },
+                    { sub: 'Part (b)(i)', title: String.raw`Find $\angle CAD$` },
+                    { sub: 'Part (b)(ii)', title: 'Dihedral Angle' }
+                ],
+                camFig2: 'Figure 2 View',
+                camTop: 'Top View',
+                camEdge: String.raw`Edge-On $CD$`,
+                camEdgeTitle: 'Look directly along line CD to see the dihedral angle true-to-scale',
+                foldAngleLabel: 'Fold Angle:',
+                playAnimate: 'Animate Fold',
+                playPause: 'Pause Fold',
+                playToggle: 'Unfold / Fold',
+                slider0: String.raw`$0^\circ$ (Flat Sheet $ABCD$)`,
+                slider90: String.raw`$90^\circ$ (Vertical $AE \perp BCDE$)`,
+                toggleFaces: 'Pyramid Faces',
+                toggleMeasures: 'Length & Angle Labels',
+                toggleRef30: String.raw`$30^\circ$ Reference Ray`,
+                resetCam: 'Reset Camera',
+                probSummaryTitle: 'Original Problem Statement (Question 18)',
+                probShow: 'Show',
+                probHide: 'Hide',
+                probHtml: String.raw`
+                    <p>
+                        <strong>18. (a)</strong> A thin metal sheet $ABCD$ is in the shape of a trapezium, where $AD \parallel BC$. It is given that $AB = 45\text{ cm}$, $\angle ADC = 70^\circ$ and $\angle BAD = 50^\circ$. Find $CD$. <span class="text-slate-400">(2 marks)</span>
+                    </p>
+                    <p>
+                        <strong>(b)</strong> The metal sheet $ABCD$ described in (a) is now given. Let $E$ be a point lying on $AD$ such that $BE$ is perpendicular to $AD$. The metal sheet is folded along $BE$ such that $AE$ is perpendicular to the plane $BCDE$. Three thin triangular metal sheets are placed to this folded metal sheet to form a pyramid (see Figure 2). It is found that $BC = 40\text{ cm}$.
+                    </p>
+                    <ul class="list-none pl-4 space-y-1">
+                        <li><strong>(i)</strong> Find $\angle CAD$.</li>
+                        <li><strong>(ii)</strong> Does the angle between the plane $ACD$ and the plane $BCDE$ exceed $30^\circ$? Explain your answer. <span class="text-slate-400">(5 marks)</span></li>
+                    </ul>
+                `,
+                solPanelTitle: 'Step-by-Step Solution',
+                modeFocused: 'Active Step',
+                modeAll: 'Full Solution',
+                prevStep: '← Previous Step',
+                nextStep: 'Next Step →',
+                stepCounter: (i) => `Step ${i + 1} of 4`,
+                stages: [
+                    {
+                        banner: 'Part (a): Flat trapezium ABCD — equal heights BE = CF',
+                        legendTitle: 'Part (a): Finding CD',
+                        legend: [
+                            { color: '#0d9488', text: 'Perpendicular heights BE = CF = 45 sin 50°' },
+                            { color: '#d97706', text: 'Target side CD = CF / sin 70° ≈ 36.7 cm' }
+                        ]
+                    },
+                    {
+                        banner: 'Part (b): Folding △ABE 90° along BE to form pyramid A-BCDE',
+                        legendTitle: 'Folding 2D Sheet → 3D Pyramid',
+                        legend: [
+                            { color: '#2563eb', text: 'AE rotates 90° upward (AE ⊥ plane BCDE)' },
+                            { color: '#60a5fa', text: '3 triangular sheets close faces ABC, ACD, AED' }
+                        ]
+                    },
+                    {
+                        banner: 'Part (b)(i): Highlighting △ACD to apply the Cosine Formula',
+                        legendTitle: 'Part (b)(i): Finding ∠CAD',
+                        legend: [
+                            { color: '#4f46e5', text: 'AC ≈ 60.2 cm, AD ≈ 60.0 cm, ∠CAD ≈ 35.5°' },
+                            { color: '#d97706', text: 'Opposite side CD ≈ 36.7 cm' }
+                        ]
+                    },
+                    {
+                        banner: 'Part (b)(ii): Dihedral angle ∠AGE between plane ACD & plane BCDE',
+                        legendTitle: 'Part (b)(ii): Dihedral Angle',
+                        legend: [
+                            { color: '#e11d48', text: 'Right △AEG: EG ⊥ CD, AG ⊥ CD, ∠AGE ≈ 30.4°' },
+                            { color: '#0f172a', text: 'Dashed 30° reference ray (slightly below AG)' }
+                        ]
+                    }
+                ],
+                solutionHtml: String.raw`
+                    <!-- STEP 0: PART (a) -->
+                    <article id="sol-stage-0" class="sol-card rounded-2xl border-2 border-amber-200 bg-amber-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
+                                Part (a) &bull; 2 Marks
+                            </span>
+                            <button onclick="selectStage(0)" class="text-xs font-semibold text-amber-700 hover:underline">
+                                Show in 3D &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Find the length of $CD$</h3>
+
+                        <p class="mb-2">
+                            Drop perpendiculars $BE \perp AD$ and $CF \perp AD$ onto $AD$, where $E$ and $F$ lie on $AD$. Since $AD \parallel BC$, the height between the two parallel sides is constant:
+                        </p>
+                        $$BE = CF$$
+
+                        <p class="mt-3 mb-1">
+                            In right-angled $\triangle ABE$ (with $\angle AEB = 90^\circ$):
+                        </p>
+                        $$BE = AB \sin \angle BAD = 45 \sin 50^\circ \approx 34.4720\text{ cm}$$
+
+                        <p class="mt-3 mb-1">
+                            In right-angled $\triangle CDF$ (with $\angle CFD = 90^\circ$):
+                        </p>
+                        $$\sin \angle ADC = \frac{CF}{CD} = \frac{BE}{CD}$$
+                        $$CD = \frac{45 \sin 50^\circ}{\sin 70^\circ} \approx 36.6843\text{ cm}$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-amber-200 text-slate-900 font-semibold flex items-center justify-between gap-2">
+                            <span>Final Answer (a):</span>
+                            <span class="text-amber-800">$CD \approx 36.7\text{ cm}$ <span class="text-xs font-normal text-slate-500">(corr. to 3 sig. fig.)</span></span>
+                        </div>
+                    </article>
+
+                    <!-- STEP 1: FOLDING GEOMETRY SETUP -->
+                    <article id="sol-stage-1" class="sol-card rounded-2xl border-2 border-blue-200 bg-blue-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full">
+                                Part (b) Setup &bull; 2D $\to$ 3D
+                            </span>
+                            <button onclick="selectStage(1)" class="text-xs font-semibold text-blue-700 hover:underline">
+                                Animate Fold &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Key Lengths After Folding Along $BE$</h3>
+
+                        <p class="mb-2">
+                            Before folding, $BE \perp AD$, $CF \perp AD$, and $BC \parallel EF$, so $EBCF$ is a rectangle with $EF = BC = 40\text{ cm}$ and $\angle EBC = \angle BED = 90^\circ$.
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>1. Vertical height $AE$</strong> (from right-angled $\triangle ABE$):</p>
+                        $$AE = AB \cos 50^\circ = 45 \cos 50^\circ \approx 28.9254\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>2. Base edge $ED$</strong> (using right-angled $\triangle CDF$):</p>
+                        $$FD = \frac{CF}{\tan 70^\circ} = \frac{45 \sin 50^\circ}{\tan 70^\circ} \approx 12.5468\text{ cm}$$
+                        $$ED = EF + FD = 40 + 12.5468 \approx 52.5468\text{ cm}$$
+
+                        <p class="mt-2 text-xs text-blue-900 bg-blue-100/70 rounded-xl p-2.5">
+                            <strong>Crucial 3D Fact:</strong> After folding by $90^\circ$, $AE \perp \text{plane } BCDE$. Hence $AE$ is perpendicular to <em>every</em> line in the base passing through $E$ (i.e., $AE \perp EB$, $AE \perp EC$, $AE \perp ED$, and $AE \perp EG$).
+                        </p>
+                    </article>
+
+                    <!-- STEP 2: PART (b)(i) -->
+                    <article id="sol-stage-2" class="sol-card rounded-2xl border-2 border-indigo-200 bg-indigo-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-1 rounded-full">
+                                Part (b)(i)
+                            </span>
+                            <button onclick="selectStage(2)" class="text-xs font-semibold text-indigo-700 hover:underline">
+                                Highlight $\triangle ACD$ &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Find $\angle CAD$</h3>
+
+                        <p class="mb-2">
+                            To find $\angle CAD$, we compute the three sides of $\triangle ACD$ and apply the Cosine Formula. We already have $CD \approx 36.6843\text{ cm}$.
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>Step 1: Find $AD$</strong> in right-angled $\triangle AED$ ($\angle AED = 90^\circ$):</p>
+                        $$AD = \sqrt{AE^2 + ED^2} = \sqrt{(28.9254)^2 + (52.5468)^2}$$
+                        $$AD \approx \sqrt{3597.8455} \approx 59.9820\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>Step 2: Find $AC$</strong> using $\triangle AEC$ ($\angle AEC = 90^\circ$) and $\triangle EBC$ ($\angle EBC = 90^\circ$):</p>
+                        $$AC^2 = AE^2 + EC^2 = \underbrace{(AE^2 + BE^2)}_{=\,AB^2} + BC^2$$
+                        $$AC = \sqrt{AB^2 + BC^2} = \sqrt{45^2 + 40^2} = \sqrt{3625} \approx 60.2080\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>Step 3: Cosine Formula in $\triangle ACD$:</strong></p>
+                        $$\cos \angle CAD = \frac{AC^2 + AD^2 - CD^2}{2 \cdot AC \cdot AD}$$
+                        $$\cos \angle CAD \approx \frac{3625 + 3597.8455 - 1345.7405}{2(60.2080)(59.9820)} \approx 0.813689$$
+                        $$\angle CAD \approx 35.542^\circ$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-indigo-200 text-slate-900 font-semibold flex items-center justify-between gap-2">
+                            <span>Final Answer (b)(i):</span>
+                            <span class="text-indigo-700">$\angle CAD \approx 35.5^\circ$ <span class="text-xs font-normal text-slate-500">(corr. to 3 sig. fig.)</span></span>
+                        </div>
+                    </article>
+
+                    <!-- STEP 3: PART (b)(ii) -->
+                    <article id="sol-stage-3" class="sol-card rounded-2xl border-2 border-rose-200 bg-rose-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-800 bg-rose-100 px-2.5 py-1 rounded-full">
+                                Part (b)(ii)
+                            </span>
+                            <button onclick="selectStage(3); setCameraPreset('edgeCD')" class="text-xs font-semibold text-rose-700 hover:underline">
+                                Edge-On View &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">Angle Between Plane $ACD$ and Plane $BCDE$</h3>
+
+                        <p class="mb-2">
+                            <strong>Step 1: Identify the angle.</strong><br>
+                            The line of intersection of planes $ACD$ and $BCDE$ is $CD$. Let $G$ be the foot of the perpendicular from $E$ to $CD$ (so $EG \perp CD$).
+                        </p>
+                        <p class="mb-2">
+                            Since $AE \perp \text{plane } BCDE$, we have $AE \perp CD$. Together with $EG \perp CD$, it follows that $CD \perp \text{plane } AEG$, and therefore $AG \perp CD$.
+                        </p>
+                        <p class="mb-2">
+                            Hence, the required angle between plane $ACD$ and plane $BCDE$ is $\angle AGE$.
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>Step 2: Find $EG$</strong> in right-angled $\triangle EGD$ ($\angle EGD = 90^\circ$):</p>
+                        $$EG = ED \sin \angle EDG = ED \sin 70^\circ$$
+                        $$EG \approx 52.5468 \sin 70^\circ \approx 49.3778\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>Step 3: Find $\angle AGE$</strong> in right-angled $\triangle AEG$ ($\angle AEG = 90^\circ$):</p>
+                        $$\tan \angle AGE = \frac{AE}{EG} \approx \frac{28.9254}{49.3778} \approx 0.58580$$
+                        $$\angle AGE \approx 30.362^\circ \approx 30.4^\circ$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-rose-200 text-slate-900">
+                            <div class="font-semibold flex items-center justify-between gap-2">
+                                <span>Conclusion (b)(ii):</span>
+                                <span class="text-rose-700">$\angle AGE \approx 30.4^\circ > 30^\circ$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Since $30.36^\circ > 30^\circ$, <strong>yes</strong>, the angle between the plane $ACD$ and the plane $BCDE$ exceeds $30^\circ$.
+                            </p>
+                        </div>
+                    </article>
+                `
             },
-            {
-                banner: 'Part (b): Folding △ABE 90° along BE to form pyramid A-BCDE',
-                legendTitle: 'Folding 2D Sheet → 3D Pyramid',
-                legend: [
-                    { color: '#2563eb', text: 'AE rotates 90° upward (AE ⊥ plane BCDE)' },
-                    { color: '#60a5fa', text: '3 triangular sheets close faces ABC, ACD, AED' }
-                ]
-            },
-            {
-                banner: 'Part (b)(i): Highlighting △ACD to apply the Cosine Formula',
-                legendTitle: 'Part (b)(i): Finding ∠CAD',
-                legend: [
-                    { color: '#4f46e5', text: 'AC ≈ 60.2 cm, AD ≈ 60.0 cm, ∠CAD ≈ 35.5°' },
-                    { color: '#d97706', text: 'Opposite side CD ≈ 36.7 cm' }
-                ]
-            },
-            {
-                banner: 'Part (b)(ii): Dihedral angle ∠AGE between plane ACD & plane BCDE',
-                legendTitle: 'Part (b)(ii): Dihedral Angle',
-                legend: [
-                    { color: '#e11d48', text: 'Right △AEG: EG ⊥ CD, AG ⊥ CD, ∠AGE ≈ 30.4°' },
-                    { color: '#0f172a', text: 'Dashed 30° reference ray (slightly below AG)' }
-                ]
+
+            zh: {
+                docTitle: '第 18 題：立體三角學與摺疊梯形角錐互動題解',
+                hdrTitle: '立體三角學：摺疊梯形角錐',
+                hdrSubtitle: '互動立體動畫與完整 LaTeX 分步題解',
+                pillB2: String.raw`(b)(ii) 會（$\approx 30.4^\circ > 30^\circ$）`,
+                tabs: [
+                    { sub: '部分 (a)', title: '平面梯形' },
+                    { sub: '部分 (b)', title: '摺疊成角錐' },
+                    { sub: '部分 (b)(i)', title: String.raw`求 $\angle CAD$` },
+                    { sub: '部分 (b)(ii)', title: '兩平面交角' }
+                ],
+                camFig2: '圖 2 視角',
+                camTop: '俯視圖',
+                camEdge: String.raw`沿 $CD$ 側視`,
+                camEdgeTitle: '沿交線 CD 方向直望，真實觀察兩平面的交角大小',
+                foldAngleLabel: '摺疊角：',
+                playAnimate: '播放摺疊動畫',
+                playPause: '暫停動畫',
+                playToggle: '展開 / 摺疊',
+                slider0: String.raw`$0^\circ$（平面薄片 $ABCD$）`,
+                slider90: String.raw`$90^\circ$（垂直 $AE \perp BCDE$）`,
+                toggleFaces: '角錐側面',
+                toggleMeasures: '長度與角度標籤',
+                toggleRef30: String.raw`$30^\circ$ 參考線`,
+                resetCam: '重設視角',
+                probSummaryTitle: '原題目內容（第 18 題）',
+                probShow: '展開',
+                probHide: '收合',
+                probHtml: String.raw`
+                    <p>
+                        <strong>18. (a)</strong> 一薄金屬片 $ABCD$ 呈梯形，其中 $AD \parallel BC$。已知 $AB = 45\text{ cm}$、$\angle ADC = 70^\circ$ 及 $\angle BAD = 50^\circ$。求 $CD$。<span class="text-slate-400">（2 分）</span>
+                    </p>
+                    <p>
+                        <strong>(b)</strong> 現有 (a) 所描述的金屬片 $ABCD$。設 $E$ 為 $AD$ 上的一點使得 $BE$ 垂直於 $AD$。將該金屬片沿 $BE$ 摺疊使得 $AE$ 垂直於平面 $BCDE$。將三塊薄三角形金屬片加到此摺疊後的金屬片上以形成一角錐（見圖 2）。測得 $BC = 40\text{ cm}$。
+                    </p>
+                    <ul class="list-none pl-4 space-y-1">
+                        <li><strong>(i)</strong> 求 $\angle CAD$。</li>
+                        <li><strong>(ii)</strong> 平面 $ACD$ 與平面 $BCDE$ 之間的交角會否超過 $30^\circ$？試解釋你的答案。<span class="text-slate-400">（5 分）</span></li>
+                    </ul>
+                `,
+                solPanelTitle: '分步詳細題解',
+                modeFocused: '當前步驟',
+                modeAll: '完整題解',
+                prevStep: '← 上一步',
+                nextStep: '下一步 →',
+                stepCounter: (i) => `第 ${i + 1} 步（共 4 步）`,
+                stages: [
+                    {
+                        banner: '部分 (a)：平面梯形 ABCD — 兩平行邊之間的高相等（BE = CF）',
+                        legendTitle: '部分 (a)：求 CD 的長度',
+                        legend: [
+                            { color: '#0d9488', text: '梯形的高 BE = CF = 45 sin 50°' },
+                            { color: '#d97706', text: '所求邊長 CD = CF / sin 70° ≈ 36.7 cm' }
+                        ]
+                    },
+                    {
+                        banner: '部分 (b)：將 △ABE 沿 BE 向上摺疊 90° 以形成角錐 A-BCDE',
+                        legendTitle: '平面摺疊 → 立體角錐',
+                        legend: [
+                            { color: '#2563eb', text: 'AE 向上旋轉 90°（AE ⊥ 平面 BCDE）' },
+                            { color: '#60a5fa', text: '三塊三角形金屬片組成側面 ABC、ACD、AED' }
+                        ]
+                    },
+                    {
+                        banner: '部分 (b)(i)：標示 △ACD 並運用餘弦公式求 ∠CAD',
+                        legendTitle: '部分 (b)(i)：求 ∠CAD',
+                        legend: [
+                            { color: '#4f46e5', text: 'AC ≈ 60.2 cm，AD ≈ 60.0 cm，∠CAD ≈ 35.5°' },
+                            { color: '#d97706', text: '對邊 CD ≈ 36.7 cm' }
+                        ]
+                    },
+                    {
+                        banner: '部分 (b)(ii)：平面 ACD 與平面 BCDE 之間的交角 ∠AGE',
+                        legendTitle: '部分 (b)(ii)：兩平面交角',
+                        legend: [
+                            { color: '#e11d48', text: '直角 △AEG：EG ⊥ CD，AG ⊥ CD，∠AGE ≈ 30.4°' },
+                            { color: '#0f172a', text: '虛線為 30° 參考線（略低於 AG）' }
+                        ]
+                    }
+                ],
+                solutionHtml: String.raw`
+                    <!-- STEP 0: PART (a) -->
+                    <article id="sol-stage-0" class="sol-card rounded-2xl border-2 border-amber-200 bg-amber-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
+                                部分 (a) &bull; 2 分
+                            </span>
+                            <button onclick="selectStage(0)" class="text-xs font-semibold text-amber-700 hover:underline">
+                                在立體圖顯示 &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">求 $CD$ 的長度</h3>
+
+                        <p class="mb-2">
+                            作垂線 $BE \perp AD$ 及 $CF \perp AD$，其中 $E$ 和 $F$ 均位於 $AD$ 上。由於 $AD \parallel BC$，兩條平行邊之間的垂直距離相等：
+                        </p>
+                        $$BE = CF$$
+
+                        <p class="mt-3 mb-1">
+                            在直角 $\triangle ABE$ 中（$\angle AEB = 90^\circ$）：
+                        </p>
+                        $$BE = AB \sin \angle BAD = 45 \sin 50^\circ \approx 34.4720\text{ cm}$$
+
+                        <p class="mt-3 mb-1">
+                            在直角 $\triangle CDF$ 中（$\angle CFD = 90^\circ$）：
+                        </p>
+                        $$\sin \angle ADC = \frac{CF}{CD} = \frac{BE}{CD}$$
+                        $$CD = \frac{45 \sin 50^\circ}{\sin 70^\circ} \approx 36.6843\text{ cm}$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-amber-200 text-slate-900 font-semibold flex items-center justify-between gap-2">
+                            <span>部分 (a) 答案：</span>
+                            <span class="text-amber-800">$CD \approx 36.7\text{ cm}$ <span class="text-xs font-normal text-slate-500">（準確至三位有效數字）</span></span>
+                        </div>
+                    </article>
+
+                    <!-- STEP 1: FOLDING GEOMETRY SETUP -->
+                    <article id="sol-stage-1" class="sol-card rounded-2xl border-2 border-blue-200 bg-blue-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full">
+                                部分 (b) 準備 &bull; 平面 $\to$ 立體
+                            </span>
+                            <button onclick="selectStage(1)" class="text-xs font-semibold text-blue-700 hover:underline">
+                                播放摺疊動畫 &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">沿 $BE$ 摺疊後的關鍵邊長</h3>
+
+                        <p class="mb-2">
+                            摺疊前，$BE \perp AD$、$CF \perp AD$ 且 $BC \parallel EF$，故 $EBCF$ 為一長方形，得 $EF = BC = 40\text{ cm}$ 及 $\angle EBC = \angle BED = 90^\circ$。
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>1. 垂直高 $AE$</strong>（由直角 $\triangle ABE$ 求得）：</p>
+                        $$AE = AB \cos 50^\circ = 45 \cos 50^\circ \approx 28.9254\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>2. 底邊 $ED$</strong>（利用直角 $\triangle CDF$）：</p>
+                        $$FD = \frac{CF}{\tan 70^\circ} = \frac{45 \sin 50^\circ}{\tan 70^\circ} \approx 12.5468\text{ cm}$$
+                        $$ED = EF + FD = 40 + 12.5468 \approx 52.5468\text{ cm}$$
+
+                        <p class="mt-2 text-xs text-blue-900 bg-blue-100/70 rounded-xl p-2.5">
+                            <strong>關鍵立體性質：</strong>摺疊 $90^\circ$ 後，$AE \perp \text{平面 } BCDE$。因此，$AE$ 垂直於底面上<em>所有</em>經過 $E$ 點的直線（即 $AE \perp EB$、$AE \perp EC$、$AE \perp ED$ 及 $AE \perp EG$）。
+                        </p>
+                    </article>
+
+                    <!-- STEP 2: PART (b)(i) -->
+                    <article id="sol-stage-2" class="sol-card rounded-2xl border-2 border-indigo-200 bg-indigo-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-indigo-800 bg-indigo-100 px-2.5 py-1 rounded-full">
+                                部分 (b)(i)
+                            </span>
+                            <button onclick="selectStage(2)" class="text-xs font-semibold text-indigo-700 hover:underline">
+                                突顯 $\triangle ACD$ &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">求 $\angle CAD$</h3>
+
+                        <p class="mb-2">
+                            欲求 $\angle CAD$，我們先求出 $\triangle ACD$ 的三條邊長，再運用餘弦公式。已知 $CD \approx 36.6843\text{ cm}$。
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>步驟 1：求 $AD$</strong>（在直角 $\triangle AED$ 中，$\angle AED = 90^\circ$）：</p>
+                        $$AD = \sqrt{AE^2 + ED^2} = \sqrt{(28.9254)^2 + (52.5468)^2}$$
+                        $$AD \approx \sqrt{3597.8455} \approx 59.9820\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>步驟 2：求 $AC$</strong>（利用直角 $\triangle AEC$ 及直角 $\triangle EBC$）：</p>
+                        $$AC^2 = AE^2 + EC^2 = \underbrace{(AE^2 + BE^2)}_{=\,AB^2} + BC^2$$
+                        $$AC = \sqrt{AB^2 + BC^2} = \sqrt{45^2 + 40^2} = \sqrt{3625} \approx 60.2080\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>步驟 3：在 $\triangle ACD$ 中運用餘弦公式：</strong></p>
+                        $$\cos \angle CAD = \frac{AC^2 + AD^2 - CD^2}{2 \cdot AC \cdot AD}$$
+                        $$\cos \angle CAD \approx \frac{3625 + 3597.8455 - 1345.7405}{2(60.2080)(59.9820)} \approx 0.813689$$
+                        $$\angle CAD \approx 35.542^\circ$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-indigo-200 text-slate-900 font-semibold flex items-center justify-between gap-2">
+                            <span>部分 (b)(i) 答案：</span>
+                            <span class="text-indigo-700">$\angle CAD \approx 35.5^\circ$ <span class="text-xs font-normal text-slate-500">（準確至三位有效數字）</span></span>
+                        </div>
+                    </article>
+
+                    <!-- STEP 3: PART (b)(ii) -->
+                    <article id="sol-stage-3" class="sol-card rounded-2xl border-2 border-rose-200 bg-rose-50/30 p-4 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-rose-800 bg-rose-100 px-2.5 py-1 rounded-full">
+                                部分 (b)(ii)
+                            </span>
+                            <button onclick="selectStage(3); setCameraPreset('edgeCD')" class="text-xs font-semibold text-rose-700 hover:underline">
+                                沿 $CD$ 側視 &rarr;
+                            </button>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-2">平面 $ACD$ 與平面 $BCDE$ 之間的交角</h3>
+
+                        <p class="mb-2">
+                            <strong>步驟 1：找出兩平面的交角。</strong><br>
+                            平面 $ACD$ 與平面 $BCDE$ 的交線為 $CD$。設 $G$ 為由 $E$ 至 $CD$ 的垂足（即 $EG \perp CD$）。
+                        </p>
+                        <p class="mb-2">
+                            由於 $AE \perp \text{平面 } BCDE$，故 $AE \perp CD$。配合 $EG \perp CD$，可得 $CD \perp \text{平面 } AEG$，因此 $AG \perp CD$。
+                        </p>
+                        <p class="mb-2">
+                            所以，平面 $ACD$ 與平面 $BCDE$ 之間的交角為 $\angle AGE$。
+                        </p>
+
+                        <p class="mt-2 mb-1"><strong>步驟 2：求 $EG$</strong>（在直角 $\triangle EGD$ 中，$\angle EGD = 90^\circ$）：</p>
+                        $$EG = ED \sin \angle EDG = ED \sin 70^\circ$$
+                        $$EG \approx 52.5468 \sin 70^\circ \approx 49.3778\text{ cm}$$
+
+                        <p class="mt-2 mb-1"><strong>步驟 3：求 $\angle AGE$</strong>（在直角 $\triangle AEG$ 中，$\angle AEG = 90^\circ$）：</p>
+                        $$\tan \angle AGE = \frac{AE}{EG} \approx \frac{28.9254}{49.3778} \approx 0.58580$$
+                        $$\angle AGE \approx 30.362^\circ \approx 30.4^\circ$$
+
+                        <div class="mt-3 p-3 rounded-xl bg-white border border-rose-200 text-slate-900">
+                            <div class="font-semibold flex items-center justify-between gap-2">
+                                <span>部分 (b)(ii) 結論：</span>
+                                <span class="text-rose-700">$\angle AGE \approx 30.4^\circ > 30^\circ$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1">
+                                由於 $30.36^\circ > 30^\circ$，<strong>會</strong>，平面 $ACD$ 與平面 $BCDE$ 之間的交角超過 $30^\circ$。
+                            </p>
+                        </div>
+                    </article>
+                `
             }
-        ];
+        };
+
+        // Helper: Render KaTeX inside a specific DOM element
+        function renderKatex(targetEl) {
+            try {
+                if (typeof renderMathInElement === 'function' && targetEl) {
+                    renderMathInElement(targetEl, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+            } catch (err) {
+                console.error('KaTeX rendering error:', err);
+            }
+        }
+
+        // Update stage banner, canvas legend, and step counter in the active language
+        function applyStageInfo(idx) {
+            const t = I18N[state.lang];
+            const info = t.stages[idx];
+            document.getElementById('stage-banner').textContent = info.banner;
+            document.getElementById('legend-title').textContent = info.legendTitle;
+            document.getElementById('legend-items').innerHTML = info.legend.map(item => `
+                <div class="flex items-start gap-1.5">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full mt-0.5 shrink-0" style="background:${item.color}"></span>
+                    <span class="leading-tight">${item.text}</span>
+                </div>
+            `).join('');
+            document.getElementById('step-counter').textContent = t.stepCounter(idx);
+        }
+
+        // Switch UI language between English ('en') and Traditional Chinese ('zh')
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            state.lang = lang;
+            const t = I18N[lang];
+
+            document.documentElement.lang = (lang === 'zh') ? 'zh-Hant' : 'en';
+            document.title = t.docTitle;
+
+            // Update language switcher button active state
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnZh = document.getElementById('btn-lang-zh');
+            const activeCls = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm';
+            const inactiveCls = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900';
+            btnEn.className = (lang === 'en') ? activeCls : inactiveCls;
+            btnZh.className = (lang === 'zh') ? activeCls : inactiveCls;
+
+            // Header texts
+            document.getElementById('hdr-title').textContent = t.hdrTitle;
+            document.getElementById('hdr-subtitle').textContent = t.hdrSubtitle;
+            const pillB2 = document.getElementById('pill-b2');
+            pillB2.innerHTML = t.pillB2;
+            renderKatex(pillB2);
+
+            // Stage tabs
+            t.tabs.forEach((tab, i) => {
+                document.getElementById(`tab-sub-${i}`).textContent = tab.sub;
+                const titleEl = document.getElementById(`tab-title-${i}`);
+                titleEl.innerHTML = tab.title;
+                renderKatex(titleEl);
+            });
+
+            // Viewport controls & camera preset buttons
+            document.getElementById('btn-cam-fig2').textContent = t.camFig2;
+            document.getElementById('btn-cam-top').textContent = t.camTop;
+            const btnCamEdge = document.getElementById('btn-cam-edge');
+            btnCamEdge.innerHTML = t.camEdge;
+            btnCamEdge.title = t.camEdgeTitle;
+            renderKatex(btnCamEdge);
+
+            document.getElementById('fold-angle-label').textContent = t.foldAngleLabel;
+
+            const slider0 = document.getElementById('slider-label-0');
+            const slider90 = document.getElementById('slider-label-90');
+            slider0.innerHTML = t.slider0;
+            slider90.innerHTML = t.slider90;
+            renderKatex(slider0);
+            renderKatex(slider90);
+
+            document.getElementById('lbl-toggle-faces').textContent = t.toggleFaces;
+            document.getElementById('lbl-toggle-measures').textContent = t.toggleMeasures;
+            const lblRef30 = document.getElementById('lbl-toggle-ref30');
+            lblRef30.innerHTML = t.toggleRef30;
+            renderKatex(lblRef30);
+            document.getElementById('btn-reset-cam').textContent = t.resetCam;
+
+            // Problem statement collapsible card
+            document.getElementById('prob-summary-title').textContent = t.probSummaryTitle;
+            document.getElementById('prob-show-lbl').textContent = t.probShow;
+            document.getElementById('prob-hide-lbl').textContent = t.probHide;
+            const probBody = document.getElementById('prob-body');
+            probBody.innerHTML = t.probHtml;
+            renderKatex(probBody);
+
+            // Solution panel header, body, and navigation buttons
+            document.getElementById('sol-panel-title').textContent = t.solPanelTitle;
+            document.getElementById('mode-focused').textContent = t.modeFocused;
+            document.getElementById('mode-all').textContent = t.modeAll;
+            document.getElementById('btn-prev-step').textContent = t.prevStep;
+            document.getElementById('btn-next-step').textContent = t.nextStep;
+
+            const solBody = document.getElementById('solution-body');
+            solBody.innerHTML = t.solutionHtml;
+            renderKatex(solBody);
+
+            // Sync stage info, solution visibility, and play button text
+            applyStageInfo(state.stage);
+            renderSolutionVisibility();
+            updatePlayButtonUI();
+        }
 
         function selectStage(idx) {
             state.stage = idx;
@@ -1321,12 +1706,7 @@
                 state.targetFoldDeg = 0;
                 setCameraPreset('top');
             } else if (idx === 1) {
-                // Start from current fold or gently animate from 0 to 90 if already flat
-                if (state.foldDeg < 10) {
-                    state.targetFoldDeg = 90;
-                } else {
-                    state.targetFoldDeg = 90;
-                }
+                state.targetFoldDeg = 90;
                 setCameraPreset('figure2');
             } else if (idx === 2) {
                 state.targetFoldDeg = 90;
@@ -1346,22 +1726,13 @@
                 }
             }
 
-            // Update banner & legend
-            const info = STAGE_INFO[idx];
-            document.getElementById('stage-banner').textContent = info.banner;
-            document.getElementById('legend-title').textContent = info.legendTitle;
-            document.getElementById('legend-items').innerHTML = info.legend.map(item => `
-                <div class="flex items-start gap-1.5">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full mt-0.5 shrink-0" style="background:${item.color}"></span>
-                    <span class="leading-tight">${item.text}</span>
-                </div>
-            `).join('');
+            // Update banner, legend, and step counter in active language
+            applyStageInfo(idx);
 
             // Update solution panel visibility/highlighting
             renderSolutionVisibility();
 
             // Update footer navigation buttons
-            document.getElementById('step-counter').textContent = `Step ${idx + 1} of 4`;
             document.getElementById('btn-prev-step').disabled = (idx === 0);
             document.getElementById('btn-next-step').disabled = (idx === 3);
         }
@@ -1420,6 +1791,7 @@
                             : 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80';
                     }
                     setCameraPreset('figure2');
+                    applyStageInfo(1);
                     renderSolutionVisibility();
                 }
                 state.isPlayingFold = true;
@@ -1429,13 +1801,14 @@
         }
 
         function updatePlayButtonUI() {
+            const t = I18N[state.lang];
             const label = document.getElementById('btn-play-label');
             const icon = document.getElementById('icon-play');
             if (state.isPlayingFold) {
-                label.textContent = 'Pause Fold';
+                label.textContent = t.playPause;
                 icon.innerHTML = '<path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/>';
             } else {
-                label.textContent = (state.foldDeg >= 88) ? 'Unfold / Fold' : 'Animate Fold';
+                label.textContent = (state.foldDeg >= 88) ? t.playToggle : t.playAnimate;
                 icon.innerHTML = '<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>';
             }
         }
@@ -1507,20 +1880,8 @@
            9. INITIALIZATION ON WINDOW LOAD
            ========================================================================= */
         window.onload = function () {
-            // Render all LaTeX expressions using KaTeX auto-render
-            try {
-                if (typeof renderMathInElement === 'function') {
-                    renderMathInElement(document.body, {
-                        delimiters: [
-                            { left: '$$', right: '$$', display: true },
-                            { left: '$', right: '$', display: false }
-                        ],
-                        throwOnError: false
-                    });
-                }
-            } catch (err) {
-                console.error('KaTeX rendering error:', err);
-            }
+            // Render initial static LaTeX expressions in header pills
+            renderKatex(document.querySelector('header'));
 
             // Wire fold slider input
             const slider = document.getElementById('fold-slider');
@@ -1537,13 +1898,15 @@
                             ? 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-indigo-600 text-white shadow-md'
                             : 'stage-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex flex-col items-center justify-center gap-0.5 text-center bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80';
                     }
+                    applyStageInfo(1);
                     renderSolutionVisibility();
                 }
                 updatePlayButtonUI();
             });
 
-            // Initialize 3D scene and launch on Part (a)
+            // Initialize 3D scene, apply default language, and launch on Part (a)
             initThreeScene();
+            setLanguage('en');
             selectStage(0);
             updateCameraPosition();
             animateLoop();
